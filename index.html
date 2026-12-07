@@ -21,7 +21,6 @@
     * {
       box-sizing: border-box;
       -webkit-tap-highlight-color: transparent;
-      user-select: none;
     }
 
     body {
@@ -78,6 +77,7 @@
       padding: 20px 16px 60px;
     }
 
+    /* LOCK SCREEN */
     #lock-screen {
       min-height: 92vh;
       display: flex;
@@ -153,17 +153,33 @@
       color: #4a3728;
     }
 
+    .passcode-wrapper {
+      position: relative;
+      display: inline-block;
+      margin-bottom: 18px;
+    }
+
+    #hidden-pin-input {
+      position: absolute;
+      inset: 0;
+      width: 100%;
+      height: 100%;
+      opacity: 0;
+      z-index: 10;
+      font-size: 16px;
+      cursor: pointer;
+    }
+
     .passcode-display {
       display: flex;
       justify-content: center;
       align-items: center;
       gap: 8px;
-      margin-bottom: 18px;
     }
 
     .digit-box {
-      width: 44px;
-      height: 52px;
+      width: 46px;
+      height: 54px;
       background: #fffdf8;
       border: 2px solid var(--ink);
       border-radius: 8px;
@@ -174,6 +190,12 @@
       align-items: center;
       justify-content: center;
       color: var(--ink);
+      transition: border-color 0.2s, box-shadow 0.2s;
+    }
+
+    .digit-box.active {
+      border-color: #c8961e;
+      box-shadow: 0 0 0 3px rgba(236, 185, 57, 0.45);
     }
 
     .slash {
@@ -228,6 +250,7 @@
       75% { transform: translateX(-5px); }
     }
 
+    /* MAIN CELEBRATION SCREEN */
     #main-screen {
       display: none;
     }
@@ -264,38 +287,21 @@
     }
 
     .portrait-frame {
-      width: 195px;
-      height: 225px;
-      margin: 0 auto 12px;
-      border: 5px solid #5c3d1e;
+      width: 215px;
+      height: 245px;
+      margin: 0 auto 14px;
+      border: 6px solid #5c3d1e;
       border-radius: 12px;
-      background: radial-gradient(circle, #3d342a 0%, #1d1814 100%);
-      display: flex;
-      flex-direction: column;
-      align-items: center;
-      justify-content: center;
+      background: #1d1814;
       overflow: hidden;
-      position: relative;
-      cursor: pointer;
+      box-shadow: 0 8px 20px rgba(0,0,0,0.45);
     }
 
     .portrait-frame img {
       width: 100%;
       height: 100%;
       object-fit: cover;
-      display: none;
-    }
-
-    .huffle-avatar-art {
-      text-align: center;
-      color: var(--huffle-gold);
-      padding: 12px;
-    }
-
-    .huffle-avatar-art .wizard-emoji {
-      font-size: 62px;
       display: block;
-      margin-bottom: 6px;
     }
 
     .huffle-badge-pill {
@@ -303,7 +309,7 @@
       background: var(--huffle-black);
       color: var(--huffle-gold);
       border: 1.5px solid var(--huffle-gold);
-      padding: 4px 14px;
+      padding: 5px 15px;
       border-radius: 20px;
       font-family: 'Cinzel Decorative', serif;
       font-size: 0.82rem;
@@ -364,36 +370,27 @@
     .timeline-heading {
       font-family: 'Cinzel Decorative', serif;
       font-size: 1.02rem;
-      margin: 0 0 8px;
+      margin: 0 0 10px;
     }
 
-    .photo-placeholder {
+    .memory-photo-box {
       width: 100%;
-      height: 150px;
-      border: 2px dashed #8c6d46;
+      height: 190px;
+      border: 3px solid #8c6d46;
       border-radius: 8px;
       background: #ebe0c9;
-      display: flex;
-      flex-direction: column;
-      align-items: center;
-      justify-content: center;
-      color: #6b5335;
-      font-size: 0.92rem;
-      margin-bottom: 8px;
-      cursor: pointer;
+      margin-bottom: 10px;
       overflow: hidden;
     }
 
-    .photo-placeholder img {
+    .memory-photo-box img {
       width: 100%;
       height: 100%;
       object-fit: cover;
+      display: block;
     }
 
-    input[type="file"] {
-      display: none;
-    }
-
+    /* PUZZLE */
     .puzzle-box {
       background: var(--parchment);
       color: var(--ink);
@@ -457,6 +454,7 @@
       display: inline-block;
     }
 
+    /* ICE REVEAL */
     .wish-section {
       text-align: center;
       margin-top: 10px;
@@ -530,6 +528,7 @@
   <canvas id="confetti-canvas"></canvas>
 
   <div class="container">
+    <!-- SCREEN 1: LOCK SCREEN -->
     <section id="lock-screen">
       <div class="banner-ribbon">
         <h1>✨ Happy Birthday Nanda! ✨</h1>
@@ -539,28 +538,31 @@
 
       <div class="lock-card" id="lock-card">
         <h2 class="lock-title">Hufflepuff Vault</h2>
-        <p class="lock-sub">Enter your birthday spell <strong>[DD/MM]</strong> to unlock your celebration scroll</p>
+        <p class="lock-sub">Tap the squares or keypad below to enter <strong>[DD/MM]</strong></p>
 
-        <div class="passcode-display">
-          <div class="digit-box" id="d0"></div>
-          <div class="digit-box" id="d1"></div>
-          <span class="slash">/</span>
-          <div class="digit-box" id="d2"></div>
-          <div class="digit-box" id="d3"></div>
+        <div class="passcode-wrapper" id="passcode-wrapper">
+          <input type="tel" id="hidden-pin-input" maxlength="4" inputmode="numeric" pattern="[0-9]*" autocomplete="off" />
+          <div class="passcode-display">
+            <div class="digit-box active" id="d0"></div>
+            <div class="digit-box" id="d1"></div>
+            <span class="slash">/</span>
+            <div class="digit-box" id="d2"></div>
+            <div class="digit-box" id="d3"></div>
+          </div>
         </div>
 
         <div class="keypad">
-          <button type="button" class="key-btn" data-num="1">1</button>
-          <button type="button" class="key-btn" data-num="2">2</button>
-          <button type="button" class="key-btn" data-num="3">3</button>
-          <button type="button" class="key-btn" data-num="4">4</button>
-          <button type="button" class="key-btn" data-num="5">5</button>
-          <button type="button" class="key-btn" data-num="6">6</button>
-          <button type="button" class="key-btn" data-num="7">7</button>
-          <button type="button" class="key-btn" data-num="8">8</button>
-          <button type="button" class="key-btn" data-num="9">9</button>
+          <button type="button" class="key-btn" data-key="1">1</button>
+          <button type="button" class="key-btn" data-key="2">2</button>
+          <button type="button" class="key-btn" data-key="3">3</button>
+          <button type="button" class="key-btn" data-key="4">4</button>
+          <button type="button" class="key-btn" data-key="5">5</button>
+          <button type="button" class="key-btn" data-key="6">6</button>
+          <button type="button" class="key-btn" data-key="7">7</button>
+          <button type="button" class="key-btn" data-key="8">8</button>
+          <button type="button" class="key-btn" data-key="9">9</button>
           <button type="button" class="key-btn" id="btn-clr">CLR</button>
-          <button type="button" class="key-btn" data-num="0">0</button>
+          <button type="button" class="key-btn" data-key="0">0</button>
           <button type="button" class="key-btn" id="btn-del">⌫</button>
         </div>
 
@@ -568,6 +570,7 @@
       </div>
     </section>
 
+    <!-- SCREEN 2: CELEBRATION SCREEN -->
     <section id="main-screen">
       <div class="hero-header">
         <h1>Happy Birthday, Aryananda!</h1>
@@ -575,366 +578,5 @@
       </div>
 
       <div class="portrait-card">
-        <label class="portrait-frame">
-          <input type="file" accept="image/*" id="portrait-input">
-          <img id="portrait-img" alt="Nanda Hufflepuff Portrait">
-          <div class="huffle-avatar-art" id="portrait-placeholder">
-            <span class="wizard-emoji">🧙‍♀️🦡</span>
-            <strong>Witch of House Hufflepuff</strong><br>
-            <small>(Tap frame to add Nanda's photo)</small>
-          </div>
-        </label>
-        <div class="huffle-badge-pill">💛 HOUSE HUFFLEPUFF • PRIDE &amp; LOYALTY 🖤</div>
-      </div>
-
-      <h2 class="section-title">📜 Magical Memory Timeline</h2>
-      <div class="timeline">
-        <div class="timeline-item">
-          <div class="timeline-date">Chapter I • The Beginning</div>
-          <h3 class="timeline-heading">Barging Into Each Other's Lives</h3>
-          <label class="photo-placeholder">
-            <input type="file" accept="image/*" class="memory-input">
-            <span>📸 Tap to add a memory photo</span>
-          </label>
-          <p>From the day our paths crossed, every chapter became brighter and louder.</p>
-        </div>
-
-        <div class="timeline-item">
-          <div class="timeline-date">Chapter II • Books, Spells &amp; Chaos</div>
-          <h3 class="timeline-heading">Hogwarts Debates &amp; Late-Night Tales</h3>
-          <label class="photo-placeholder">
-            <input type="file" accept="image/*" class="memory-input">
-            <span>📸 Tap to add a memory photo</span>
-          </label>
-          <p>Books stacked high, Wednesday vibes, and endless conversations.</p>
-        </div>
-
-        <div class="timeline-item">
-          <div class="timeline-date">Chapter III • 08 December</div>
-          <h3 class="timeline-heading">Celebrating You Today &amp; Always</h3>
-          <label class="photo-placeholder">
-            <input type="file" accept="image/*" class="memory-input">
-            <span>📸 Tap to add a memory photo</span>
-          </label>
-          <p>Here is to new stories written, new books read, and a year full of magic.</p>
-        </div>
-      </div>
-
-      <div class="puzzle-box">
-        <h2 class="section-title" style="color: var(--ink); margin-top: 0;">🧩 Enchanted Hufflepuff Puzzle</h2>
-        <p id="puzzle-status" style="margin: 0; font-size: 1rem;">Tap tiles next to the dark space to arrange <strong>1 to 8</strong>!</p>
-        <div class="puzzle-grid" id="puzzle-grid"></div>
-        <button type="button" class="magic-btn" id="btn-reparo">✨ Cast "Reparo" (Auto-Solve)</button>
-      </div>
-
-      <div class="wish-section">
-        <button type="button" class="magic-btn" style="font-size: 1.05rem; padding: 15px 28px;" id="btn-wish">
-          ❄️ Tap for a Birthday Wish ❄️
-        </button>
-
-        <div id="ice-container">
-          <div class="ice-hint">🧊 Rub your finger across the ice to melt the frost!</div>
-          <div style="position: relative;">
-            <canvas id="ice-canvas"></canvas>
-            <div class="handwritten-letter">
-              <h3>Nanda's Bday</h3>
-              Thanks for letting me barge into your life.<br><br>
-              You held me in my chaos, worries and anger. Like one true anchor, sometimes held me in times of tides and waves.<br><br>
-              I love you (as a friend) and I wish you all the happiness in your life. May you always be happy, your pocket never empty, always food in your refrigerator, new books to read in your shelf.<br><br>
-              I hope and pray you will have a successful upcoming year. You are annoying, sometimes bearably weird. I hope you find more love and luck in your life.<br><br>
-              I love you always.
-              <div class="letter-sign">— Joru's Pootu</div>
-            </div>
-          </div>
-        </div>
-      </div>
-    </section>
-  </div>
-
-  <script>
-    document.addEventListener('DOMContentLoaded', function() {
-      /* 1. SPARKLES */
-      var sparklesContainer = document.getElementById('sparkles');
-      for (var i = 0; i < 28; i++) {
-        var s = document.createElement('div');
-        s.className = 'sparkle';
-        s.style.left = (Math.random() * 100) + 'vw';
-        s.style.animationDuration = (4 + Math.random() * 6) + 's';
-        s.style.animationDelay = (Math.random() * 5) + 's';
-        sparklesContainer.appendChild(s);
-      }
-
-      /* 2. LOCK SCREEN (08/12) */
-      var entered = "";
-      var TARGET_CODE = "0812";
-
-      function updateDisplay() {
-        for (var i = 0; i < 4; i++) {
-          document.getElementById('d' + i).textContent = entered[i] || "";
-        }
-      }
-
-      function pressKey(num) {
-        if (entered.length >= 4) return;
-        entered += num;
-        updateDisplay();
-        document.getElementById('error-msg').textContent = "";
-
-        if (entered.length === 4) {
-          if (entered === TARGET_CODE) {
-            setTimeout(unlockCelebration, 250);
-          } else {
-            var card = document.getElementById('lock-card');
-            card.classList.add('shake');
-            document.getElementById('error-msg').textContent = "Wrong spell! Hint: 08/12 ✨";
-            setTimeout(function() {
-              card.classList.remove('shake');
-              entered = "";
-              updateDisplay();
-            }, 550);
-          }
-        }
-      }
-
-      document.querySelectorAll('.key-btn[data-num]').forEach(function(btn) {
-        btn.addEventListener('click', function() {
-          pressKey(btn.getAttribute('data-num'));
-        });
-      });
-
-      document.getElementById('btn-clr').addEventListener('click', function() {
-        entered = "";
-        updateDisplay();
-        document.getElementById('error-msg').textContent = "";
-      });
-
-      document.getElementById('btn-del').addEventListener('click', function() {
-        entered = entered.slice(0, -1);
-        updateDisplay();
-      });
-
-      function unlockCelebration() {
-        document.getElementById('lock-screen').style.display = 'none';
-        document.getElementById('main-screen').style.display = 'block';
-        window.scrollTo(0, 0);
-        launchConfetti();
-        initPuzzle();
-      }
-
-      /* 3. CONFETTI */
-      function launchConfetti() {
-        var canvas = document.getElementById('confetti-canvas');
-        var ctx = canvas.getContext('2d');
-        canvas.width = window.innerWidth;
-        canvas.height = window.innerHeight;
-
-        var colors = ['#ecb939', '#f0c75e', '#1a1714', '#ffffff', '#c8961e'];
-        var pieces = [];
-        for (var i = 0; i < 120; i++) {
-          pieces.push({
-            x: Math.random() * canvas.width,
-            y: Math.random() * canvas.height - canvas.height,
-            w: 8 + Math.random() * 6,
-            h: 6 + Math.random() * 6,
-            color: colors[Math.floor(Math.random() * colors.length)],
-            speedY: 2.5 + Math.random() * 4,
-            speedX: (Math.random() - 0.5) * 2.5,
-            rot: Math.random() * 360
-          });
-        }
-
-        var frames = 0;
-        function draw() {
-          ctx.clearRect(0, 0, canvas.width, canvas.height);
-          for (var j = 0; j < pieces.length; j++) {
-            var p = pieces[j];
-            p.y += p.speedY;
-            p.x += p.speedX;
-            p.rot += 4;
-            ctx.save();
-            ctx.translate(p.x, p.y);
-            ctx.rotate((p.rot * Math.PI) / 180);
-            ctx.fillStyle = p.color;
-            ctx.fillRect(-p.w / 2, -p.h / 2, p.w, p.h);
-            ctx.restore();
-          }
-          frames++;
-          if (frames < 220) {
-            requestAnimationFrame(draw);
-          } else {
-            ctx.clearRect(0, 0, canvas.width, canvas.height);
-          }
-        }
-        draw();
-      }
-
-      /* 4. PHOTO UPLOADS */
-      document.getElementById('portrait-input').addEventListener('change', function(event) {
-        var file = event.target.files[0];
-        if (!file) return;
-        var reader = new FileReader();
-        reader.onload = function(e) {
-          var img = document.getElementById('portrait-img');
-          img.src = e.target.result;
-          img.style.display = 'block';
-          document.getElementById('portrait-placeholder').style.display = 'none';
-        };
-        reader.readAsDataURL(file);
-      });
-
-      document.querySelectorAll('.memory-input').forEach(function(input) {
-        input.addEventListener('change', function(event) {
-          var file = event.target.files[0];
-          if (!file) return;
-          var reader = new FileReader();
-          reader.onload = function(e) {
-            var label = input.parentElement;
-            label.innerHTML = '<img src="' + e.target.result + '" alt="Memory">';
-          };
-          reader.readAsDataURL(file);
-        });
-      });
-
-      /* 5. SLIDING TILE PUZZLE */
-      var tileLabels = ["", "Loyal", "Kind", "Book", "Quill", "Magic", "Badger", "08/12", "Nanda"];
-      var board = [1, 2, 3, 4, 5, 6, 7, 8, 0];
-
-      function initPuzzle() {
-        board = [1, 2, 3, 4, 5, 6, 7, 8, 0];
-        for (var i = 0; i < 16; i++) {
-          var emptyIdx = board.indexOf(0);
-          var neighbors = getNeighbors(emptyIdx);
-          var randNeighbor = neighbors[Math.floor(Math.random() * neighbors.length)];
-          var temp = board[emptyIdx];
-          board[emptyIdx] = board[randNeighbor];
-          board[randNeighbor] = temp;
-        }
-        renderPuzzle();
-      }
-
-      function getNeighbors(idx) {
-        var neighbors = [];
-        var row = Math.floor(idx / 3);
-        var col = idx % 3;
-        if (row > 0) neighbors.push(idx - 3);
-        if (row < 2) neighbors.push(idx + 3);
-        if (col > 0) neighbors.push(idx - 1);
-        if (col < 2) neighbors.push(idx + 1);
-        return neighbors;
-      }
-
-      function renderPuzzle() {
-        var grid = document.getElementById('puzzle-grid');
-        grid.innerHTML = "";
-        board.forEach(function(val, idx) {
-          var div = document.createElement('div');
-          div.className = val === 0 ? 'tile empty' : 'tile';
-          if (val !== 0) {
-            div.innerHTML = val + '<span>' + tileLabels[val] + '</span>';
-            div.addEventListener('click', function() {
-              moveTile(idx);
-            });
-          }
-          grid.appendChild(div);
-        });
-        checkPuzzleWin();
-      }
-
-      function moveTile(idx) {
-        var emptyIdx = board.indexOf(0);
-        if (getNeighbors(emptyIdx).indexOf(idx) !== -1) {
-          var temp = board[emptyIdx];
-          board[emptyIdx] = board[idx];
-          board[idx] = temp;
-          renderPuzzle();
-        }
-      }
-
-      document.getElementById('btn-reparo').addEventListener('click', function() {
-        board = [1, 2, 3, 4, 5, 6, 7, 8, 0];
-        renderPuzzle();
-      });
-
-      function checkPuzzleWin() {
-        var isWon = true;
-        for (var i = 0; i < 8; i++) {
-          if (board[i] !== i + 1) {
-            isWon = false;
-            break;
-          }
-        }
-        if (isWon) {
-          document.getElementById('puzzle-status').textContent = "🎉 Mischief Managed! Tap below to melt your Birthday Wish!";
-        }
-      }
-
-      /* 6. FROST-WIPING ICE REVEAL */
-      var iceInitialized = false;
-
-      document.getElementById('btn-wish').addEventListener('click', function() {
-        var container = document.getElementById('ice-container');
-        container.style.display = 'block';
-        container.scrollIntoView({ behavior: 'smooth', block: 'center' });
-
-        if (!iceInitialized) {
-          setTimeout(setupIceCanvas, 100);
-          iceInitialized = true;
-        }
-      });
-
-      function setupIceCanvas() {
-        var canvas = document.getElementById('ice-canvas');
-        var ctx = canvas.getContext('2d');
-        var rect = canvas.parentElement.getBoundingClientRect();
-        canvas.width = rect.width;
-        canvas.height = rect.height;
-
-        var grad = ctx.createLinearGradient(0, 0, canvas.width, canvas.height);
-        grad.addColorStop(0, '#a8d8ea');
-        grad.addColorStop(0.5, '#d6f0fa');
-        grad.addColorStop(1, '#89c4e1');
-        ctx.fillStyle = grad;
-        ctx.fillRect(0, 0, canvas.width, canvas.height);
-
-        ctx.fillStyle = '#1c4966';
-        ctx.font = 'bold 20px "Cinzel Decorative", serif';
-        ctx.textAlign = 'center';
-        ctx.fillText('❄️ FROZEN SPELL ❄️', canvas.width / 2, canvas.height / 2 - 12);
-        ctx.font = '16px "Cormorant Garamond", serif';
-        ctx.fillText('Rub here with your finger to melt the ice', canvas.width / 2, canvas.height / 2 + 18);
-
-        var isDrawing = false;
-        var strokes = 0;
-
-        function scratch(x, y) {
-          ctx.globalCompositeOperation = 'destination-out';
-          ctx.beginPath();
-          ctx.arc(x, y, 28, 0, Math.PI * 2);
-          ctx.fill();
-          strokes++;
-          if (strokes > 55) {
-            canvas.style.opacity = '0';
-            setTimeout(function() { canvas.style.display = 'none'; }, 600);
-            launchConfetti();
-          }
-        }
-
-        function getPos(e) {
-          var r = canvas.getBoundingClientRect();
-          var clientX = e.touches ? e.touches[0].clientX : e.clientX;
-          var clientY = e.touches ? e.touches[0].clientY : e.clientY;
-          return { x: clientX - r.left, y: clientY - r.top };
-        }
-
-        canvas.addEventListener('mousedown', function(e) { isDrawing = true; var p = getPos(e); scratch(p.x, p.y); });
-        canvas.addEventListener('mousemove', function(e) { if (!isDrawing) return; var p = getPos(e); scratch(p.x, p.y); });
-        window.addEventListener('mouseup', function() { isDrawing = false; });
-
-        canvas.addEventListener('touchstart', function(e) { isDrawing = true; var p = getPos(e); scratch(p.x, p.y); }, { passive: true });
-        canvas.addEventListener('touchmove', function(e) { if (!isDrawing) return; var p = getPos(e); scratch(p.x, p.y); }, { passive: true });
-        canvas.addEventListener('touchend', function() { isDrawing = false; });
-      }
-    });
-  </script>
-</body>
-</html>
+        <div class="portrait-frame">
+          <img src="data:image/jpeg;base64,/9j/4AAQSkZJRgABAQAAAQABAAD/2wBDAAQDAwMDAgQDAwMEBAQFBgoGBgUFBgwICQcKDgwPDg4MDQ0PERYTDxAVEQ0NExoTFRcYGRkZDxIbHRsYHRYYGRj/2wBDAQQEBAYFBgsGBgsYEA0QGBgYGBgYGBgYGBgYGBgYGBgYGBgYGBgYGBgYGBgYGBgYGBgYGBgYGBgYGBgYGBgYGBj/wAARCAEtASUDASIAAhEBAxEB/8QAHwAAAQUBAQEBAQEAAAAAAAAAAAECAwQFBgcICQoL/8QAtRAAAgEDAwIEAwUFBAQAAAF9AQIDAAQRBRIhMUEGE1FhByJxFDKBkaEII0KxwRVS0fAkM2JyggkKFhcYGRolJicoKSo0NTY3ODk6Q0RFRkdISUpTVFVWV1hZWmNkZWZnaGlqc3R1dnd4eXqDhIWGh4iJipKTlJWWl5iZmqKjpKWmp6ipqrKztLW2t7i5usLDxMXGx8jJytLT1NXW19jZ2uHi4+Tl5ufo6erx8vP09fb3+Pn6/8QAHwEAAwEBAQEBAQEBAQAAAAAAAAECAwQFBgcICQoL/8QAtREAAgECBAQDBAcFBAQAAQJ3AAECAxEEBSExBhJBUQdhcRMiMoEIFEKRobHBCSMzUvAVYnLRChYkNOEl8RcYGRomJygpKjU2Nzg5OkNERUZHSElKU1RVVldYWVpjZGVmZ2hpanN0dXZ3eHl6goOEhYaHiImKkpOUlZaXmJmaoqOkpaanqKmqsrO0tba3uLm6wsPExcbHyMnK0tPU1dbX2Nna4uPk5ebn6Onq8vP09fb3+Pn6/9oADAMBAAIRAxEAPwD5u+IyrN49lljKyJc2sUiurAq+Ay8Hp/DX1h8F9KTWPgz4Wu2Xex0+OMn3T5P/AGWvhq1mtftKpbN587HaqWqFiT/ujrX6Gfs+aHqWg/BHw7pWtWpgvY4XkeF/vRq8jSKrf7QVlz75rw69JUKMYX2PTpzc6jkzqYfB8Q58vH4Vfh8JwjsPyrs0QKAMBfanEAHoDXmczZ0nLJ4agToAfwqddCQ/wrXREjH3BTDy2QMUJ2Axl0OMfwrTjo8IYZQGtfFMkzn8KOZjRnLpVv8A88xT/wCzbccBBV1AcU7ac5pNsZRNhErYUAD6U8WSY/h/KrTFS3XoOaY7gfdyR7ChXFcgNnD3Cn36Un2WBPvBR9TisHxN4/8AB/hGA/8ACReJbLT36iB5Myv/ALsa5djx2FeV6t+0BeXjPD4I8Dalf/wx3mqkWkR9wvLkfXbQ0XGEpbI9a8R29tJpDoFBIHTH+fSvlK4tEs/Hev2DIRCmopfj02TqpYj23Qzf99GtnXvGfxT1eIf2x4y0rw/bgEmDS4wjj0+dtzfkRXlvhu6ST4iatbPrN/qkt9pxDzXUxkctHKnILE9pH4z616GD1TizHE0XFcx9OeBrmWbwXo98U2zW1stpIzHA3KDGxz3OUJqb4r+IZdK8G/YNHiTUdY19/wCyrC2KbhJJICpYqRgqoOT7lc8Vg/CvUhcaFd2Ply+Wl4z7sZ2h0WUcHtudhXKr8S9JuP2thPqd0h0vw5HNb2gwAFmC5lcD+9uIUf7lfnOCyR4jOZ6aRdz0a2LUMMrbs0V/Yhgk0CGG7+IsyalJzcOlmphPGSqguGOOmc846VJo/wCx7488DeKIfEngH4q6fYX9oA8U09k0I9GDFS4ZTnBBBBB6Vz3xY+NkqRzLBqJivWwLeC2ffLHnnk9F4xk8nnAxiuX+DXiTxN8QfGN3b+O/EF94h03TbPeNMu53kidDIqsfKHEhVSW59z2r9TxM3Royla6S2Pnab55KLZ6pr2u/Frwtqdj4astA8Dfb7y7WOV9B1gz2+C5LP9if54lKjLFSFHpmvXpIYJJLiV8oITvBGRvJHr/L61l6LpuiadCs+kaZp1mJBlY7K3jiDqMAN8mM/h9e9aOrMkNvPGFfz5SmR2LE9h+Br8K4hzOnjK1oUuS2/mfW4LDyhD3nc5HUdRmOgXV1KMOVLeZjgIgy3Xr0/OvnyG0m1uDTdAlQn+07y0s58dy4+0z/APoUtewfECaKHwVqNhbXGxPJ+yqTyd0pEeR+L14Jrl3LH4g0B7HVbjRne9vLyK7tpfKkXG1Fw2fQkfQmvuuB8O4YepVPOzVuVSMD7X8NWlvBpflspUt0A/z6YrakhiBO0jA4Pf8AlXyZpHjv4w6Pbq2m+OtP1q3B/wBXq1srk+o3rhv/AB6ux034+eKbIKPFPw7NxCv37rQbkSEe/lP/APFV9BJXdyPYSWx9BC0jLEOoyOOlJJZwFx8g6VwXhf42fDvxTPHZWviOKyvpDj7FqaG0lLeg3/Kx/wB0mvQFnVGA2EAjOSP1qWmiGmtyMadB1aMU17CDeAoA49KvCVZB6EDpQPmGAMj1pIRUGmRFM/L+VRtpUR4+X8q0NvlrjOe9NUlm4obAy30SMjkLUH9hRsCAq5+lb7KQuD1qJcLLg8UuZiME+HoyD8i1Xk8OJnGwflXUCI7t5/KpCQ38AqlJiRxjeF42OSoH4UV2Q2fxKM0U+dlHguh+E7Cy+S0022tl9IIlQdvQV6voFsYokHJ28Ek15FF8c/hrbHmbXB3/AOQRP/8AE1p2v7RXwzRt32jXdo7jSLj/AOJrSbnLdFeztsj3BZMnBIzUhIxzXjkf7RnwwYkHUNXiOf8AlppNyD/6BUx/aI+F4+9ruoN/3Crn/wCIrOzS2F7OXY9dyMU0kDqa8gf9or4Xg8azqH/gpuP/AIiq8n7SPwujwDrGpHPppU/9VpWb6D9nLsezhhjg0EAjODj6V4mP2lfhaMg6rqmc/wDQKuP/AImgftJfCyR8DVNV/wB7+y7jA/8AHafJJatBySXQ9p3KOAwqvPeQxRNI8qpGqlmdjgKB1JPYV4xqH7Q3hV7fy/Cdlq/iDUXGEtxaPaxD0MksqgKv0BPtXlXjLXdb8RxNL8RPEwSE/Mmh6e/k2sY7bwTumPuxwewpW7lxoyl0PXvFn7Q3hTSLg6b4Yhn8UajnaBYEC3Rv9uc/KR/u7jXl/iDxn8TfEsJuPE3iiLwzprnP2DSj5DhfQykmRj7DaD6V55B4p2KbHwVpCQxxjYt3tUFPXLH5V+gyapT6Wl3K1z4j1+aRyfnht38sfTe3J/DFDeh106EVujXPibwZ4auCNI0sX99IebmXLPIffOXY/Sm3GrfEPX4HEEDadbHpJORAAPpy1M0ubTNOydC0oK/TzYoiWP1kb/Gr7Q3l3IZL6dUj6mMvvc/+yj9azclex0xg7aHKS+HR5vmav4lluJV4MVodo/Fjkn8qqeGbS0074oxyWNtIjfYrsvLIxYtiPPftwPzNdXIsFuhj02GKSTPDhTK5+p6D9BVXwhZ3dxrl74iu4zJIVaxso3YHcS48x8egIRQf+ug7V6GAcnK/RHm5haMbdWGq/FvVPhhNNpOhabbNd39tDKuoXDO3kuA6gqowHJUqeeB3B6V4xZ6xeQeIE1I3r+eJC8ksh3EsSSSfXJr7W+GemaXq3hi7jvbOO/0ye9e4SPUIVlRogFijJVhg7khDZ6YNeS/HrwZ8JNO8FTa94ZXSdP8AETXMZhtdMvNwky4WRDACdqhQW3ALggCuDA51hnjpUYU3zN/F0OKthJqkpyloeH3ck0kjPMzSSzkvJI4yzHr1612Xwv8AFb+D9avbwSm3nmRQl1EvzwsuSMeoJwD/APrrir+6hSGNjKnmD+HPrVjTbhbu3wVAcDDqQQRzX1rtJeR5S0aPoqz+KviGHREu9JuLU7OXtpU3xY4zsGQ0ZJydoOOeBXX6B8cNL1bVLXTvElqmk3MjZivRMZbVmPChsgNGc9CcgHjIr5VgvLm0LCCUpt/hByDSzaqZ4FjlUMCSwVu/HI9hXzWYcLYPF3bhaT6nfRzCrSe+h9WeOoGGhOYlyFvbMvvHP/HzGSfTGSDxXgXiyyhurXwzLPavOvlzw7F4IIERz+p/KvTPAusTeOvgnc6ZPKy3+nBtPeUNuY7lDW8rfkBnuU9TXL6jo19rPhiKbTLKd5o7hr+CFlJLIA/nwjHR1LMoU4z5YHcZ4uHKLw0KuElvFnZjKnPUhUOYstO0yGYPa6nqmkzAdR86j6gc1twXfjO0IuLHUdN12MdEU7JSP0OfzqHT9V0vVIoUF1BIxG4Q3AHOenNOn02zU4ljmtGPIaL50reTadmj1Yq6VmNvfGGlXa/YvFOgmznzwL23LqT7NjI7+tdR4Z8UeIvDm248BeKSLQYzpt7N9qtPoEPMf4FTXKudZW2MJuINTtunkXKCdMem05x+FZK6LYm6E+mPPoWoZ4dHZrcn0x95B9ciqVmQ430sfT/hv9oHS0nSz8d6VN4duOn24ZnsXPs4G6P6HOPWvZ9O1iz1HTY7/T7q3vLWUbkuLZw8bj1UrkV8EQ+Kda0uX+z/ABPpbzJJwLu3AkWYeo6q4+n5Cuh8O3t3ocx1n4b+LDpFy7ZltRJutpT6SQPx7Z/IiqUTCdC+x9x+cxYApweM0NJH1UjI4OK+f/C/7RtspTTPiPokuhXarj+0bKN7iyn/AAUF4z3wQw9xXVj49fDKVfk1+4bHGRp1wR+fl1nJM5+RnqYl3detBQkbsc15bD8dPhs8hVdbucj1064H/slWD8dPhxxjWL0/TS7k/wDtOkkL2cux6bHnyyH4Oe5peB3H515ifjr8OEXL6tqX/AdKucf+gVFJ8e/hwgyuqaqw9tKuf/iKqwezl2PUSQTkGivKT+0B8OU4e81c55BOkXP/AMRRSsP2cux8pXvjXxxYxeffeH9kIODKQ20fUjI/M1NaeMPF17CslppNhPG3UrdLz6d6imuL/TbmYWOpyzLbHdLa3DB5GUjOVcD5gcHjmsTXLLTZ4bfW7IW9qJ5FW52ghE3ZAcKCMH1A61pCzPQmmjpW8T+NkUTS+GY5V7vBMJP5ZNR23xA1G6na2WwtlnT70U8/luv1DYIrntN0y5+wLdaRqEyTIctHJgKxHGEIOTkAHnitSPVYfEGkwr4qs08skGLUYfkeMDtu/gPseDVOnEmMnc2JPFurxJmay09MnjN+gznj+9602bxH4iiYh/D9vuCbwXuMED1x6VmR6RNp1lcQw6fYa1a3SMizxIq3CgjjIbg9eqnORV6LUNblsYozY3oubeBUS6uX8rdtxjevJbGBwOtZ8qWxrd9SufGOuvOYV0rT3l3bCq3O8hvQ1bh8R+LEHGhwKuf4SMfzxXMLbtY601na6zJcBiJb+5QBYVTJby8gH5ixJOTwDitWMaQIx/xPzGoGDGtrjH4sa0lFJaERd9zWl8U+L2gaOG1t7UsMeYxRAvvncf5VjDTrY7rnV7yXVbl2yyElYc/UnLGnPf8AhqBPmvr64bPAXyogfx+Y/pWjawa1qKxS2OmW+jWRIV9T1GQ5VfVA2N
