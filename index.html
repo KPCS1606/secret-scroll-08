@@ -4,9 +4,6 @@
   <meta charset="UTF-8" />
   <meta name="viewport" content="width=device-width, initial-scale=1.0, maximum-scale=1.0, user-scalable=no" />
   <title>Happy Birthday Nanda!</title>
-  <link rel="preconnect" href="https://fonts.googleapis.com">
-  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
-  <link href="https://fonts.googleapis.com/css2?family=Caveat:wght@600;700&family=Cinzel+Decorative:wght@700;900&family=Cormorant+Garamond:ital,wght@0,600;0,700;1,600&display=swap" rel="stylesheet">
   <style>
     :root {
       --huffle-gold: #ecb939;
@@ -27,12 +24,12 @@
     body {
       margin: 0;
       padding: 0;
-      font-family: 'Cormorant Garamond', Georgia, serif;
+      font-family: Georgia, "Times New Roman", serif;
       background-color: var(--huffle-black);
       color: var(--parchment);
       min-height: 100vh;
       overflow-x: hidden;
-      background-image: 
+      background-image:
         radial-gradient(circle at 20% 20%, rgba(236, 185, 57, 0.14) 0%, transparent 45%),
         radial-gradient(circle at 80% 80%, rgba(236, 185, 57, 0.12) 0%, transparent 45%);
     }
@@ -91,8 +88,8 @@
     .banner-ribbon {
       background: linear-gradient(135deg, var(--huffle-gold), #c8961e);
       color: var(--huffle-black);
-      padding: 12px 24px;
-      border-radius: 8px;
+      padding: 14px 24px;
+      border-radius: 10px;
       border: 2px solid #fff3c4;
       box-shadow: 0 8px 25px rgba(236, 185, 57, 0.35);
       margin-bottom: 18px;
@@ -100,15 +97,16 @@
     }
 
     .banner-ribbon h1 {
-      font-family: 'Cinzel Decorative', serif;
       font-size: 1.5rem;
       margin: 0;
       letter-spacing: 1px;
+      line-height: 1.2;
+      text-transform: uppercase;
     }
 
     .house-crest {
-      width: 84px;
-      height: 84px;
+      width: 86px;
+      height: 86px;
       margin: 0 auto 14px;
       background: var(--huffle-charcoal);
       border: 3px solid var(--huffle-gold);
@@ -124,42 +122,40 @@
       background: var(--parchment);
       color: var(--ink);
       border-radius: 16px;
-      padding: 22px 18px;
+      padding: 24px 18px;
       width: 100%;
       border: 3px solid var(--huffle-gold);
-      box-shadow: 0 15px 35px rgba(0,0,0,0.6);
+      box-shadow: 0 15px 35px rgba(0, 0, 0, 0.6);
     }
 
-    .lock-card::before {
-      content: "⚡ HOGWARTS EXPRESS • COMMON ROOM ACCESS ⚡";
-      display: block;
+    .lock-badge {
       font-size: 0.72rem;
-      font-weight: 700;
-      letter-spacing: 1.5px;
+      font-weight: bold;
+      letter-spacing: 1.2px;
       color: var(--burgundy);
       margin-bottom: 8px;
+      text-transform: uppercase;
     }
 
     .lock-title {
-      font-family: 'Cinzel Decorative', serif;
-      font-size: 1.25rem;
-      margin: 0 0 6px;
+      font-size: 1.3rem;
+      margin: 0 0 8px;
       color: var(--ink);
+      text-transform: uppercase;
     }
 
     .lock-sub {
-      font-size: 1.05rem;
+      font-size: 1rem;
       margin: 0 0 16px;
       color: #4a3728;
     }
 
-    .passcode-display {
+    .passcode-inputs {
       display: flex;
       justify-content: center;
       align-items: center;
       gap: 8px;
-      margin-bottom: 16px;
-      position: relative;
+      margin-bottom: 18px;
     }
 
     .digit-input {
@@ -168,13 +164,12 @@
       background: #fffdf8;
       border: 2px solid var(--ink);
       border-radius: 8px;
-      font-family: 'Cinzel Decorative', serif;
+      font-family: Georgia, serif;
       font-size: 1.5rem;
-      font-weight: 900;
+      font-weight: bold;
       text-align: center;
       color: var(--ink);
       outline: none;
-      padding: 0;
     }
 
     .digit-input:focus {
@@ -202,22 +197,20 @@
       border: 1.5px solid var(--huffle-gold);
       border-radius: 10px;
       padding: 14px 0;
-      font-family: 'Cinzel Decorative', serif;
+      font-family: Georgia, serif;
       font-size: 1.2rem;
-      font-weight: 700;
+      font-weight: bold;
       cursor: pointer;
-      touch-action: manipulation;
     }
 
     .key-btn:active {
-      transform: scale(0.94);
       background: var(--huffle-gold);
       color: var(--huffle-black);
     }
 
     .error-msg {
       color: var(--burgundy);
-      font-weight: 700;
+      font-weight: bold;
       font-size: 0.95rem;
       min-height: 22px;
       margin-top: 10px;
@@ -245,97 +238,78 @@
     }
 
     .hero-header h1 {
-      font-family: 'Cinzel Decorative', serif;
-      font-size: 1.7rem;
+      font-size: 1.75rem;
       color: var(--huffle-gold);
       margin: 0 0 6px;
+      text-transform: uppercase;
+      letter-spacing: 1px;
       text-shadow: 0 2px 10px rgba(236, 185, 57, 0.4);
     }
 
     .hero-header p {
-      font-size: 1.08rem;
+      font-size: 1.05rem;
       color: var(--parchment-dark);
       margin: 0;
       font-style: italic;
     }
 
-    .section-title {
-      font-family: 'Cinzel Decorative', serif;
-      font-size: 1.22rem;
-      color: var(--huffle-gold);
-      text-align: center;
-      margin: 28px 0 14px;
-    }
-
-    /* PORTAL CARDS */
-    .portal-grid {
-      display: grid;
-      grid-template-columns: 1fr;
-      gap: 18px;
-      margin-bottom: 24px;
-    }
-
-    .portal-card {
-      background: var(--parchment);
-      color: var(--ink);
-      border-radius: 16px;
-      padding: 16px;
-      border: 3px solid var(--huffle-gold);
-      box-shadow: 0 10px 25px rgba(0,0,0,0.45);
-      text-align: center;
-      position: relative;
-    }
-
-    .portal-tag {
-      display: inline-block;
-      background: var(--burgundy);
-      color: #fff3c4;
-      font-size: 0.72rem;
-      font-weight: 700;
-      letter-spacing: 1px;
-      text-transform: uppercase;
-      padding: 3px 12px;
-      border-radius: 20px;
-      margin-bottom: 10px;
-    }
-
-    .portal-art-frame {
-      width: 100%;
-      border-radius: 12px;
-      border: 3px solid #5c3d1e;
-      overflow: hidden;
-      background: #241e18;
-      margin-bottom: 10px;
-    }
-
-    .portal-art-frame svg {
-      display: block;
-      width: 100%;
-      height: auto;
-    }
-
-    .portal-card h3 {
-      font-family: 'Cinzel Decorative', serif;
-      font-size: 1.08rem;
-      margin: 4px 0 6px;
-      color: var(--ink);
-    }
-
-    .portal-card p {
-      margin: 0;
-      font-size: 1rem;
-      line-height: 1.35;
-      color: #3d2b1d;
-    }
-
-    /* HP QUOTES */
-    .quotes-box {
+    .portrait-card {
       background: var(--parchment);
       color: var(--ink);
       border-radius: 16px;
       padding: 18px;
       border: 3px solid var(--huffle-gold);
+      text-align: center;
       margin-bottom: 24px;
+      box-shadow: 0 12px 30px rgba(0, 0, 0, 0.5);
+    }
+
+    .portal-svg-wrap {
+      width: 100%;
+      max-width: 260px;
+      margin: 0 auto 12px;
+      border: 4px solid #5c3d1e;
+      border-radius: 12px;
+      overflow: hidden;
+      background: #231d18;
+      box-shadow: 0 6px 16px rgba(0, 0, 0, 0.35);
+    }
+
+    .portal-svg-wrap svg {
+      display: block;
+      width: 100%;
+      height: auto;
+    }
+
+    .huffle-badge-pill {
+      display: inline-block;
+      background: var(--huffle-black);
+      color: var(--huffle-gold);
+      border: 1.5px solid var(--huffle-gold);
+      padding: 5px 14px;
+      border-radius: 20px;
+      font-size: 0.8rem;
+      font-weight: bold;
+      letter-spacing: 0.5px;
+    }
+
+    .section-title {
+      font-size: 1.2rem;
+      color: var(--huffle-gold);
+      text-align: center;
+      margin: 28px 0 14px;
+      text-transform: uppercase;
+      letter-spacing: 1px;
+    }
+
+    /* WIZARDING QUOTES */
+    .quotes-card {
+      background: var(--parchment);
+      color: var(--ink);
+      border-radius: 16px;
+      padding: 16px;
+      border: 3px solid var(--huffle-gold);
+      margin-bottom: 26px;
     }
 
     .quote-item {
@@ -344,7 +318,7 @@
       padding: 12px 14px;
       border-radius: 8px;
       margin-bottom: 12px;
-      box-shadow: 0 3px 10px rgba(0,0,0,0.06);
+      box-shadow: 0 2px 6px rgba(0, 0, 0, 0.08);
     }
 
     .quote-item:last-child {
@@ -352,16 +326,90 @@
     }
 
     .quote-text {
-      font-style: italic;
-      font-size: 1.04rem;
-      margin: 0 0 4px;
-      color: var(--ink);
+      font-size: 0.98rem;
+      line-height: 1.45;
+      margin: 0 0 6px;
+      color: #2b1d12;
     }
 
     .quote-author {
-      font-size: 0.85rem;
-      font-weight: 700;
+      font-size: 0.82rem;
+      font-weight: bold;
       color: var(--burgundy);
+      font-style: italic;
+    }
+
+    /* MEMORY TIMELINE */
+    .timeline {
+      position: relative;
+      padding-left: 20px;
+      border-left: 2px dashed var(--huffle-gold);
+      margin: 0 6px 28px;
+    }
+
+    .timeline-item {
+      background: var(--parchment);
+      color: var(--ink);
+      border-radius: 14px;
+      padding: 15px;
+      margin-bottom: 18px;
+      position: relative;
+      border: 2.5px solid var(--huffle-gold);
+      box-shadow: 0 6px 18px rgba(0, 0, 0, 0.35);
+    }
+
+    .timeline-item::before {
+      content: "✦";
+      position: absolute;
+      left: -29px;
+      top: 16px;
+      width: 18px;
+      height: 18px;
+      background: var(--huffle-gold);
+      color: var(--huffle-black);
+      border-radius: 50%;
+      font-size: 11px;
+      font-weight: bold;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+    }
+
+    .timeline-date {
+      font-size: 0.78rem;
+      font-weight: bold;
+      color: var(--burgundy);
+      text-transform: uppercase;
+      letter-spacing: 1px;
+      margin-bottom: 4px;
+    }
+
+    .timeline-heading {
+      font-size: 1.08rem;
+      margin: 0 0 10px;
+      color: var(--ink);
+    }
+
+    .memory-portal {
+      width: 100%;
+      border-radius: 10px;
+      overflow: hidden;
+      border: 2px solid #8c6d46;
+      margin-bottom: 10px;
+      background: #231d18;
+    }
+
+    .memory-portal svg {
+      display: block;
+      width: 100%;
+      height: auto;
+    }
+
+    .timeline-desc {
+      margin: 0;
+      font-size: 0.98rem;
+      line-height: 1.45;
+      color: #3a281a;
     }
 
     /* PUZZLE */
@@ -372,7 +420,7 @@
       padding: 18px;
       border: 3px solid var(--huffle-gold);
       text-align: center;
-      margin-bottom: 24px;
+      margin-bottom: 26px;
     }
 
     .puzzle-grid {
@@ -396,16 +444,15 @@
       flex-direction: column;
       align-items: center;
       justify-content: center;
-      font-family: 'Cinzel Decorative', serif;
-      font-weight: 900;
+      font-weight: bold;
       font-size: 1.15rem;
       cursor: pointer;
     }
 
     .tile span {
-      font-size: 0.65rem;
-      font-family: 'Cormorant Garamond', serif;
+      font-size: 0.62rem;
       text-transform: uppercase;
+      margin-top: 2px;
     }
 
     .tile.empty {
@@ -417,15 +464,17 @@
       background: linear-gradient(135deg, var(--huffle-gold), #d49b1a);
       color: var(--huffle-black);
       border: 2px solid #fff3c4;
-      padding: 12px 22px;
+      padding: 13px 22px;
       border-radius: 30px;
-      font-family: 'Cinzel Decorative', serif;
+      font-family: Georgia, serif;
       font-size: 0.95rem;
-      font-weight: 900;
+      font-weight: bold;
       cursor: pointer;
       box-shadow: 0 6px 20px rgba(236, 185, 57, 0.35);
       margin-top: 8px;
       display: inline-block;
+      text-transform: uppercase;
+      letter-spacing: 0.5px;
     }
 
     /* ICE REVEAL */
@@ -441,38 +490,38 @@
       border-radius: 16px;
       overflow: hidden;
       border: 3px solid var(--huffle-gold);
-      box-shadow: 0 12px 35px rgba(0,0,0,0.65);
+      box-shadow: 0 12px 35px rgba(0, 0, 0, 0.65);
       background: #fdf6e4;
     }
 
     .handwritten-letter {
       padding: 24px 18px;
       color: #1f2a44;
-      font-family: 'Caveat', cursive;
-      font-size: 1.42rem;
-      line-height: 1.42;
+      font-family: "Comic Sans MS", "Chalkboard SE", Georgia, cursive;
+      font-size: 1.05rem;
+      line-height: 1.65;
       text-align: left;
       background-image: repeating-linear-gradient(
         transparent,
-        transparent 31px,
-        #c8d6e5 32px
+        transparent 29px,
+        #c8d6e5 30px
       );
       border-left: 3px solid #e57373;
-      margin-left: 14px;
+      margin-left: 12px;
     }
 
     .handwritten-letter h3 {
-      margin: 0 0 10px;
-      font-size: 1.75rem;
+      margin: 0 0 12px;
+      font-size: 1.35rem;
       color: #162038;
       text-decoration: underline;
     }
 
     .letter-sign {
       text-align: right;
-      font-size: 1.6rem;
-      font-weight: 700;
-      margin-top: 14px;
+      font-size: 1.18rem;
+      font-weight: bold;
+      margin-top: 16px;
       color: #162038;
     }
 
@@ -490,9 +539,9 @@
     .ice-hint {
       background: #1c3144;
       color: #bce0fd;
-      padding: 8px;
-      font-size: 0.92rem;
-      font-weight: 700;
+      padding: 9px;
+      font-size: 0.9rem;
+      font-weight: bold;
     }
   </style>
 </head>
@@ -502,8 +551,9 @@
   <canvas id="confetti-canvas"></canvas>
 
   <div class="container">
+
     <!-- LOCK SCREEN -->
-    <div id="lock-screen">
+    <section id="lock-screen">
       <div class="banner-ribbon">
         <h1>✨ Happy Birthday Nanda! ✨</h1>
       </div>
@@ -511,15 +561,16 @@
       <div class="house-crest">🦡</div>
 
       <div class="lock-card" id="lock-card">
+        <div class="lock-badge">⚡ Hogwarts Express • Common Room Access ⚡</div>
         <h2 class="lock-title">Hufflepuff Vault</h2>
-        <p class="lock-sub">Enter your birthday spell <strong>[DD/MM]</strong> to unlock your portals</p>
+        <p class="lock-sub">Enter your birthday spell <strong>[DD/MM]</strong> to unlock your celebration scroll</p>
 
-        <div class="passcode-display">
-          <input type="tel" maxlength="1" class="digit-input" id="d0" inputmode="numeric" />
-          <input type="tel" maxlength="1" class="digit-input" id="d1" inputmode="numeric" />
+        <div class="passcode-inputs">
+          <input class="digit-input" id="d0" type="tel" maxlength="1" inputmode="numeric" />
+          <input class="digit-input" id="d1" type="tel" maxlength="1" inputmode="numeric" />
           <span class="slash">/</span>
-          <input type="tel" maxlength="1" class="digit-input" id="d2" inputmode="numeric" />
-          <input type="tel" maxlength="1" class="digit-input" id="d3" inputmode="numeric" />
+          <input class="digit-input" id="d2" type="tel" maxlength="1" inputmode="numeric" />
+          <input class="digit-input" id="d3" type="tel" maxlength="1" inputmode="numeric" />
         </div>
 
         <div class="keypad">
@@ -532,208 +583,79 @@
           <button type="button" class="key-btn" data-key="7">7</button>
           <button type="button" class="key-btn" data-key="8">8</button>
           <button type="button" class="key-btn" data-key="9">9</button>
-          <button type="button" class="key-btn" id="btn-clear">CLR</button>
+          <button type="button" class="key-btn" id="btn-clr">CLR</button>
           <button type="button" class="key-btn" data-key="0">0</button>
-          <button type="button" class="key-btn" id="btn-back">⌫</button>
+          <button type="button" class="key-btn" id="btn-del">⌫</button>
         </div>
 
         <div class="error-msg" id="error-msg"></div>
       </div>
-    </div>
+    </section>
 
-    <!-- MAIN CELEBRATION SCREEN -->
-    <div id="main-screen">
+    <!-- CELEBRATION SCREEN -->
+    <section id="main-screen">
       <div class="hero-header">
         <h1>Happy Birthday, Nandappan!</h1>
-        <p>08 • 12 • 1995 — Loyal Hufflepuff Witch, Bookworm &amp; Storyteller</p>
+        <p>08 • 12 • 1995 — Our Favorite Hufflepuff Witch, Bookworm &amp; Storyteller</p>
       </div>
 
-      <!-- PORTAL 1: HUFFLEPUFF HERO PORTRAIT -->
-      <div class="portal-card">
-        <span class="portal-tag">✨ Portal I • Hogwarts House Pride ✨</span>
-        <div class="portal-art-frame">
-          <svg viewBox="0 0 400 260" xmlns="http://www.w3.org/2000/svg">
+      <!-- PORTAL 1: HUFFLEPUFF WITCH PORTRAIT -->
+      <div class="portrait-card">
+        <div class="portal-svg-wrap">
+          <svg viewBox="0 0 300 320" xmlns="http://www.w3.org/2000/svg">
             <defs>
-              <radialGradient id="bgGlow" cx="50%" cy="45%" r="60%">
-                <stop offset="0%" stop-color="#4a3b22"/>
-                <stop offset="100%" stop-color="#17130e"/>
+              <radialGradient id="bgGlow" cx="50%" cy="45%" r="55%">
+                <stop offset="0%" stop-color="#4e3d28"/>
+                <stop offset="100%" stop-color="#191512"/>
               </radialGradient>
             </defs>
-            <rect width="400" height="260" fill="url(#bgGlow)"/>
-            <!-- Magical Stars -->
-            <circle cx="60" cy="45" r="2.5" fill="#ecb939"/>
-            <circle cx="340" cy="55" r="3" fill="#ecb939"/>
-            <circle cx="90" cy="190" r="2" fill="#fff3c4"/>
-            <circle cx="315" cy="180" r="2.5" fill="#fff3c4"/>
-            <!-- Hufflepuff Scarf & Robes -->
-            <path d="M125 260 C130 185, 270 185, 275 260 Z" fill="#1e1b18" stroke="#ecb939" stroke-width="3"/>
-            <rect x="172" y="175" width="56" height="85" fill="#ecb939"/>
-            <rect x="172" y="192" width="56" height="10" fill="#1e1b18"/>
-            <rect x="172" y="214" width="56" height="10" fill="#1e1b18"/>
-            <rect x="172" y="236" width="56" height="10" fill="#1e1b18"/>
-            <!-- Head & Hair -->
-            <path d="M148 115 C142 60, 258 60, 252 115 C258 155, 245 178, 232 182 L168 182 C155 178, 142 155, 148 115 Z" fill="#1a120d"/>
-            <circle cx="200" cy="122" r="40" fill="#d99b72"/>
+            <rect width="300" height="320" fill="url(#bgGlow)"/>
+            <!-- Magical Sparkles -->
+            <circle cx="45" cy="50" r="3" fill="#ecb939"/>
+            <circle cx="255" cy="65" r="4" fill="#f0c75e"/>
+            <circle cx="60" cy="220" r="3" fill="#ecb939"/>
+            <circle cx="245" cy="210" r="2.5" fill="#fff3c4"/>
+            <!-- Hair Back -->
+            <path d="M95 115 Q85 185 100 225 L200 225 Q215 185 205 115 Z" fill="#1b1410"/>
+            <!-- Hufflepuff Robes -->
+            <path d="M75 320 L95 215 Q150 200 205 215 L225 320 Z" fill="#221f1d" stroke="#ecb939" stroke-width="2"/>
+            <!-- Yellow & Black Scarf -->
+            <rect x="115" y="205" width="70" height="22" rx="6" fill="#ecb939"/>
+            <rect x="128" y="205" width="10" height="22" fill="#1a1714"/>
+            <rect x="162" y="205" width="10" height="22" fill="#1a1714"/>
+            <path d="M165 225 L182 285 L160 285 L150 225 Z" fill="#ecb939"/>
+            <rect x="155" y="245" width="20" height="8" fill="#1a1714"/>
+            <rect x="158" y="265" width="21" height="8" fill="#1a1714"/>
+            <!-- Neck & Face -->
+            <rect x="138" y="175" width="24" height="32" rx="8" fill="#d99b72"/>
+            <ellipse cx="150" cy="135" rx="44" ry="52" fill="#e5a980"/>
+            <!-- Hair Front -->
+            <path d="M104 130 Q106 78 150 78 Q194 78 196 130 Q186 98 150 96 Q114 98 104 130 Z" fill="#1b1410"/>
             <!-- Glasses -->
-            <circle cx="185" cy="120" r="12" fill="none" stroke="#2b1d12" stroke-width="2.5"/>
-            <circle cx="215" cy="120" r="12" fill="none" stroke="#2b1d12" stroke-width="2.5"/>
-            <line x1="197" y1="120" x2="203" y2="120" stroke="#2b1d12" stroke-width="2.5"/>
-            <circle cx="185" cy="120" r="2.5" fill="#1a120d"/>
-            <circle cx="215" cy="120" r="2.5" fill="#1a120d"/>
-            <path d="M190 138 Q200 146 210 138" fill="none" stroke="#5e1914" stroke-width="2.5" stroke-linecap="round"/>
-            <!-- Wand & Sparkles -->
-            <line x1="255" y1="220" x2="310" y2="125" stroke="#8c5828" stroke-width="5" stroke-linecap="round"/>
-            <polygon points="310,110 314,121 325,125 314,129 310,140 306,129 295,125 306,121" fill="#fff3c4"/>
-            <text x="200" y="34" text-anchor="middle" fill="#ecb939" font-family="Georgia, serif" font-weight="bold" font-size="16">HOUSE HUFFLEPUFF • NANDA</text>
+            <circle cx="133" cy="134" r="14" fill="none" stroke="#2b1d12" stroke-width="3"/>
+            <circle cx="167" cy="134" r="14" fill="none" stroke="#2b1d12" stroke-width="3"/>
+            <line x1="147" y1="134" x2="153" y2="134" stroke="#2b1d12" stroke-width="3"/>
+            <!-- Eyes & Smile -->
+            <circle cx="133" cy="134" r="3.5" fill="#1b1410"/>
+            <circle cx="167" cy="134" r="3.5" fill="#1b1410"/>
+            <path d="M138 158 Q150 168 162 158" fill="none" stroke="#7a3b2e" stroke-width="3" stroke-linecap="round"/>
+            <!-- Wand & Magic -->
+            <line x1="205" y1="265" x2="248" y2="165" stroke="#6e4726" stroke-width="5" stroke-linecap="round"/>
+            <circle cx="250" cy="160" r="9" fill="#fff3c4" opacity="0.9"/>
+            <circle cx="250" cy="160" r="16" fill="#ecb939" opacity="0.35"/>
+            <!-- Banner -->
+            <rect x="35" y="14" width="230" height="30" rx="15" fill="#ecb939"/>
+            <text x="150" y="34" font-family="Georgia, serif" font-size="13" font-weight="bold" fill="#1a1714" text-anchor="middle">NANDA OF HUFFLEPUFF</text>
           </svg>
         </div>
-        <h3>The Hufflepuff Birthday Witch</h3>
-        <p>Loyal, patient, book-obsessed, and wielding magic wherever she goes.</p>
+        <div class="huffle-badge-pill">💛 HOUSE HUFFLEPUFF • PRIDE &amp; LOYALTY 🖤</div>
       </div>
 
-      <h2 class="section-title">🌀 Our Memory Portals (Nanda &amp; Me)</h2>
-      <div class="portal-grid">
-
-        <!-- PORTAL 2: TEMPLE VISITS -->
-        <div class="portal-card">
-          <span class="portal-tag">🛕 Portal II • Sacred Chaos</span>
-          <div class="portal-art-frame">
-            <svg viewBox="0 0 400 220" xmlns="http://www.w3.org/2000/svg">
-              <rect width="400" height="220" fill="#2b1d12"/>
-              <circle cx="200" cy="70" r="55" fill="#ecb939" opacity="0.22"/>
-              <!-- Temple Gopuram Silhouette -->
-              <polygon points="200,20 155,95 245,95" fill="#d49b1a"/>
-              <rect x="145" y="95" width="110" height="35" fill="#b87d14"/>
-              <rect x="130" y="130" width="140" height="55" fill="#8f5d0d"/>
-              <rect x="182" y="145" width="36" height="40" fill="#1a1714"/>
-              <!-- Oil Lamps -->
-              <ellipse cx="95" cy="180" rx="16" ry="6" fill="#ecb939"/>
-              <path d="M95 158 Q103 170 95 176 Q87 170 95 158 Z" fill="#ff7b00"/>
-              <ellipse cx="305" cy="180" rx="16" ry="6" fill="#ecb939"/>
-              <path d="M305 158 Q313 170 305 176 Q297 170 305 158 Z" fill="#ff7b00"/>
-              <!-- Two Besties Silhouettes -->
-              <circle cx="175" cy="155" r="10" fill="#f5ebd6"/>
-              <path d="M160 195 C160 172, 190 172, 190 195 Z" fill="#ecb939"/>
-              <circle cx="225" cy="155" r="10" fill="#f5ebd6"/>
-              <path d="M210 195 C210 172, 240 172, 240 195 Z" fill="#f0c75e"/>
-            </svg>
-          </div>
-          <h3>Temple Visits &amp; Peaceful Escapes</h3>
-          <p>Walking through temple courtyards together—praying for good luck while secretly whispering jokes the whole time.</p>
-        </div>
-
-        <!-- PORTAL 3: MUSEUM & CELEB GOSSIP & JUDGING -->
-        <div class="portal-card">
-          <span class="portal-tag">🏛️ Portal III • High-Level Tea</span>
-          <div class="portal-art-frame">
-            <svg viewBox="0 0 400 220" xmlns="http://www.w3.org/2000/svg">
-              <rect width="400" height="220" fill="#1e242b"/>
-              <!-- Museum Frames -->
-              <rect x="35" y="30" width="85" height="65" fill="#f5ebd6" stroke="#ecb939" stroke-width="4"/>
-              <circle cx="77" cy="62" r="18" fill="#5e1914"/>
-              <rect x="280" y="30" width="85" height="65" fill="#f5ebd6" stroke="#ecb939" stroke-width="4"/>
-              <polygon points="322,42 302,82 342,82" fill="#d49b1a"/>
-              <!-- Teacups & Gossip Speech Bubbles -->
-              <rect x="135" y="40" width="130" height="44" rx="12" fill="#ecb939"/>
-              <text x="200" y="67" text-anchor="middle" fill="#1a1714" font-family="Georgia, serif" font-weight="bold" font-size="14">"SPILL THE TEA ☕👀"</text>
-              <!-- Two Friends Whispering -->
-              <circle cx="165" cy="135" r="18" fill="#d99b72"/>
-              <path d="M135 210 C135 165, 195 165, 195 210 Z" fill="#ecb939"/>
-              <circle cx="235" cy="135" r="18" fill="#d99b72"/>
-              <path d="M205 210 C205 165, 265 165, 265 210 Z" fill="#5e1914"/>
-              <text x="200" y="198" text-anchor="middle" fill="#fff3c4" font-size="13" font-weight="bold">MUSEUM • GOSSIP • JUDGING</text>
-            </svg>
-          </div>
-          <h3>Museums, Celeb Gossip &amp; Judging People</h3>
-          <p>Pretending to admire museum art while actually ranking celebrity drama, bitching about people, and silently judging everyone around us.</p>
-        </div>
-
-        <!-- PORTAL 4: DEVIL'S PLAN & PLAYING MILLS -->
-        <div class="portal-card">
-          <span class="portal-tag">♟️ Portal IV • Mastermind Mode</span>
-          <div class="portal-art-frame">
-            <svg viewBox="0 0 400 220" xmlns="http://www.w3.org/2000/svg">
-              <rect width="400" height="220" fill="#161412"/>
-              <!-- Nine Men's Morris / Mills Board -->
-              <rect x="120" y="30" width="160" height="160" fill="none" stroke="#ecb939" stroke-width="3"/>
-              <rect x="148" y="58" width="104" height="104" fill="none" stroke="#ecb939" stroke-width="2.5"/>
-              <rect x="176" y="86" width="48" height="48" fill="none" stroke="#ecb939" stroke-width="2"/>
-              <line x1="200" y1="30" x2="200" y2="86" stroke="#ecb939" stroke-width="2"/>
-              <line x1="200" y1="134" x2="200" y2="190" stroke="#ecb939" stroke-width="2"/>
-              <line x1="120" y1="110" x2="176" y2="110" stroke="#ecb939" stroke-width="2"/>
-              <line x1="224" y1="110" x2="280" y2="110" stroke="#ecb939" stroke-width="2"/>
-              <!-- Game Pieces -->
-              <circle cx="120" cy="30" r="8" fill="#ffffff"/>
-              <circle cx="200" cy="30" r="8" fill="#ffffff"/>
-              <circle cx="280" cy="30" r="8" fill="#ffffff"/>
-              <circle cx="148" cy="162" r="8" fill="#e53935"/>
-              <circle cx="252" cy="162" r="8" fill="#e53935"/>
-              <text x="200" y="210" text-anchor="middle" fill="#ecb939" font-size="13" font-weight="bold">DEVIL'S PLAN &amp; MILLS CHAMPIONS</text>
-            </svg>
-          </div>
-          <h3>The Devil's Plan &amp; Playing Mills</h3>
-          <p>Over-analyzing every betrayal on <em>The Devil's Plan</em> and battling over Mills boards like our lives depend on it.</p>
-        </div>
-
-        <!-- PORTAL 5: BUBU DUDU REELS -->
-        <div class="portal-card">
-          <span class="portal-tag">🐼 Portal V • Reel Spam</span>
-          <div class="portal-art-frame">
-            <svg viewBox="0 0 400 220" xmlns="http://www.w3.org/2000/svg">
-              <rect width="400" height="220" fill="#2c1e26"/>
-              <!-- Bubu (White Bear) -->
-              <circle cx="120" cy="72" r="14" fill="#ffffff"/>
-              <circle cx="170" cy="72" r="14" fill="#ffffff"/>
-              <circle cx="145" cy="105" r="36" fill="#ffffff"/>
-              <circle cx="133" cy="100" r="4" fill="#1a1714"/>
-              <circle cx="157" cy="100" r="4" fill="#1a1714"/>
-              <ellipse cx="145" cy="110" rx="6" ry="4" fill="#1a1714"/>
-              <circle cx="124" cy="112" r="6" fill="#ff8a80" opacity="0.7"/>
-              <circle cx="166" cy="112" r="6" fill="#ff8a80" opacity="0.7"/>
-              <!-- Dudu (Brown Bear) -->
-              <circle cx="230" cy="72" r="14" fill="#795548"/>
-              <circle cx="280" cy="72" r="14" fill="#795548"/>
-              <circle cx="255" cy="105" r="36" fill="#795548"/>
-              <circle cx="243" cy="100" r="4" fill="#1a1714"/>
-              <circle cx="267" cy="100" r="4" fill="#1a1714"/>
-              <ellipse cx="255" cy="110" rx="6" ry="4" fill="#1a1714"/>
-              <!-- Floating Hearts -->
-              <text x="200" y="55" text-anchor="middle" font-size="24">💖</text>
-              <text x="200" y="185" text-anchor="middle" fill="#fff3c4" font-size="14" font-weight="bold">24/7 BUBU &amp; DUDU REEL THERAPY</text>
-            </svg>
-          </div>
-          <h3>Watching Bubu &amp; Dudu Reels</h3>
-          <p>Sending each other cute Bubu Dudu reels nonstop right after ruthlessly judging the entire world.</p>
-        </div>
-
-        <!-- PORTAL 6: CRISIS HOTLINE, LAZY WRITER & FLIRTY HANDLE -->
-        <div class="portal-card">
-          <span class="portal-tag">✍️ Portal VI • My #1 Safe Space</span>
-          <div class="portal-art-frame">
-            <svg viewBox="0 0 400 220" xmlns="http://www.w3.org/2000/svg">
-              <rect width="400" height="220" fill="#1d1814"/>
-              <!-- Open Book & Golden Quill -->
-              <path d="M90 155 Q145 135 200 155 Q255 135 310 155 L310 85 Q255 65 200 85 Q145 65 90 85 Z" fill="#f5ebd6" stroke="#ecb939" stroke-width="3"/>
-              <line x1="200" y1="85" x2="200" y2="155" stroke="#8c6d46" stroke-width="2"/>
-              <!-- Feather Quill -->
-              <path d="M235 125 Q275 55 325 35 Q295 85 245 128 Z" fill="#ecb939"/>
-              <line x1="225" y1="138" x2="315" y2="42" stroke="#5e1914" stroke-width="2.5"/>
-              <!-- Crisis Phone & Winking Emoji -->
-              <text x="145" y="128" text-anchor="middle" font-size="26">🆘📞</text>
-              <text x="200" y="195" text-anchor="middle" fill="#ecb939" font-size="13" font-weight="bold">CRISIS CALL • LAZY GENIUS WRITER • FLIRT SHIELD</text>
-            </svg>
-          </div>
-          <h3>First Crisis Call, Lazy Writer &amp; Flirt Handler</h3>
-          <p>Always my first contact in any crisis, a lazy writer sitting on huge potential, and literally the <strong>only</strong> person who knows how to handle my flirty side.</p>
-        </div>
-
-      </div>
-
-      <!-- HARRY POTTER BIRTHDAY QUOTES -->
+      <!-- WIZARDING BIRTHDAY QUOTES -->
       <h2 class="section-title">⚡ Wizarding Birthday Blessings for Nanda</h2>
-      <div class="quotes-box">
+      <div class="quotes-card">
         <div class="quote-item">
-          <p class="quote-text">"Happiness can be found, even in the darkest of times, if one only remembers to turn on the light—and for me, Nanda, you have always been that light."</p>
+          <p class="quote-text">"Happiness can be found, even in the darkest of times, if one only remembers to turn on the light—and Nanda, you have always been that light."</p>
           <div class="quote-author">— Albus Dumbledore (Hufflepuff Edition)</div>
         </div>
         <div class="quote-item">
@@ -741,7 +663,7 @@
           <div class="quote-author">— The Sorting Hat, cheering for Nanda</div>
         </div>
         <div class="quote-item">
-          <p class="quote-text">"When in doubt, go to the library—may your shelves overflow with new stories and your quill finally write that masterpiece this year, Nanda!"</p>
+          <p class="quote-text">"When in doubt, go to the library—may your shelves overflow with new stories and your quill never run dry of magic this year, Nanda!"</p>
           <div class="quote-author">— Hermione Granger</div>
         </div>
         <div class="quote-item">
@@ -750,333 +672,20 @@
         </div>
       </div>
 
-      <!-- SLIDING PUZZLE -->
-      <div class="puzzle-box">
-        <h2 class="section-title" style="color: var(--ink); margin-top: 0;">🧩 Enchanted Hufflepuff Puzzle</h2>
-        <p id="puzzle-status" style="margin: 0; font-size: 1rem;">Tap tiles next to the dark space to arrange <strong>1 to 8</strong>!</p>
-        <div class="puzzle-grid" id="puzzle-grid"></div>
-        <button type="button" class="magic-btn" id="btn-solve">✨ Cast "Reparo" (Auto-Solve)</button>
-      </div>
+      <!-- MAGICAL MEMORY TIMELINE -->
+      <h2 class="section-title">📜 Our Magical Memory Portals</h2>
+      <div class="timeline">
 
-      <!-- ICE REVEAL WISH -->
-      <div class="wish-section">
-        <button type="button" class="magic-btn" id="btn-wish" style="font-size: 1.05rem; padding: 15px 28px;">
-          ❄️ Tap for a Birthday Wish ❄️
-        </button>
-
-        <div id="ice-container">
-          <div class="ice-hint">🧊 Rub your finger across the ice to melt the frost!</div>
-          <div style="position: relative;">
-            <canvas id="ice-canvas"></canvas>
-            <div class="handwritten-letter">
-              <h3>Nanda's Bday</h3>
-              Thanks for letting me barge into your life.<br><br>
-              You held me in my chaos, worries and anger. Like one true anchor, sometimes held me in times of tides and waves.<br><br>
-              I love you (as a friend) and I wish you all the happiness in your life. May you always be happy, your pocket never empty, always food in your refrigerator, new books to read in your shelf.<br><br>
-              I hope and pray you will have a successful upcoming year. You are annoying, sometimes bearably weird. I hope you find more love and luck in your life.<br><br>
-              I love you always. It's yours tootu.
-              <div class="letter-sign">— Joru's Pootu</div>
-            </div>
-          </div>
-        </div>
-      </div>
-    </div>
-  </div>
-
-  <script>
-    document.addEventListener('DOMContentLoaded', function() {
-      /* 1. SPARKLES */
-      var sparklesContainer = document.getElementById('sparkles');
-      for (var i = 0; i < 26; i++) {
-        var s = document.createElement('div');
-        s.className = 'sparkle';
-        s.style.left = Math.random() * 100 + 'vw';
-        s.style.animationDuration = (4 + Math.random() * 6) + 's';
-        s.style.animationDelay = (Math.random() * 5) + 's';
-        sparklesContainer.appendChild(s);
-      }
-
-      /* 2. LOCK SCREEN (08/12) - BOTH KEYPAD & DIRECT INPUTS */
-      var TARGET_CODE = "0812";
-      var inputs = [
-        document.getElementById('d0'),
-        document.getElementById('d1'),
-        document.getElementById('d2'),
-        document.getElementById('d3')
-      ];
-      var errorMsg = document.getElementById('error-msg');
-      var lockCard = document.getElementById('lock-card');
-
-      function getEnteredCode() {
-        return inputs.map(function(inp) { return inp.value.trim(); }).join('');
-      }
-
-      function verifyCode() {
-        var code = getEnteredCode();
-        if (code.length === 4) {
-          if (code === TARGET_CODE) {
-            errorMsg.textContent = "";
-            setTimeout(unlockCelebration, 200);
-          } else {
-            lockCard.classList.add('shake');
-            errorMsg.textContent = "Wrong spell! Hint: 08/12 ✨";
-            setTimeout(function() {
-              lockCard.classList.remove('shake');
-              clearAllInputs();
-            }, 550);
-          }
-        }
-      }
-
-      function clearAllInputs() {
-        inputs.forEach(function(inp) { inp.value = ""; });
-        errorMsg.textContent = "";
-      }
-
-      // Direct typing in the 4 boxes
-      inputs.forEach(function(inp, idx) {
-        inp.addEventListener('input', function() {
-          this.value = this.value.replace(/[^0-9]/g, '').slice(0, 1);
-          errorMsg.textContent = "";
-          if (this.value && idx < 3) {
-            inputs[idx + 1].focus();
-          }
-          verifyCode();
-        });
-
-        inp.addEventListener('keydown', function(e) {
-          if (e.key === 'Backspace' && !this.value && idx > 0) {
-            inputs[idx - 1].focus();
-            inputs[idx - 1].value = "";
-          }
-        });
-      });
-
-      // On-screen keypad buttons
-      var keyButtons = document.querySelectorAll('.key-btn[data-key]');
-      keyButtons.forEach(function(btn) {
-        btn.addEventListener('click', function(e) {
-          e.preventDefault();
-          var digit = this.getAttribute('data-key');
-          for (var i = 0; i < 4; i++) {
-            if (inputs[i].value === "") {
-              inputs[i].value = digit;
-              errorMsg.textContent = "";
-              verifyCode();
-              break;
-            }
-          }
-        });
-      });
-
-      document.getElementById('btn-clear').addEventListener('click', function(e) {
-        e.preventDefault();
-        clearAllInputs();
-      });
-
-      document.getElementById('btn-back').addEventListener('click', function(e) {
-        e.preventDefault();
-        for (var i = 3; i >= 0; i--) {
-          if (inputs[i].value !== "") {
-            inputs[i].value = "";
-            errorMsg.textContent = "";
-            break;
-          }
-        }
-      });
-
-      function unlockCelebration() {
-        document.getElementById('lock-screen').style.display = 'none';
-        document.getElementById('main-screen').style.display = 'block';
-        window.scrollTo(0, 0);
-        launchConfetti();
-        initPuzzle();
-      }
-
-      /* 3. CONFETTI */
-      function launchConfetti() {
-        var canvas = document.getElementById('confetti-canvas');
-        var ctx = canvas.getContext('2d');
-        canvas.width = window.innerWidth;
-        canvas.height = window.innerHeight;
-
-        var colors = ['#ecb939', '#f0c75e', '#1a1714', '#ffffff', '#c8961e'];
-        var pieces = [];
-        for (var i = 0; i < 120; i++) {
-          pieces.push({
-            x: Math.random() * canvas.width,
-            y: Math.random() * canvas.height - canvas.height,
-            w: 8 + Math.random() * 6,
-            h: 6 + Math.random() * 6,
-            color: colors[Math.floor(Math.random() * colors.length)],
-            speedY: 2.5 + Math.random() * 4,
-            speedX: (Math.random() - 0.5) * 2.5,
-            rot: Math.random() * 360
-          });
-        }
-
-        var frames = 0;
-        function draw() {
-          ctx.clearRect(0, 0, canvas.width, canvas.height);
-          pieces.forEach(function(p) {
-            p.y += p.speedY;
-            p.x += p.speedX;
-            p.rot += 4;
-            ctx.save();
-            ctx.translate(p.x, p.y);
-            ctx.rotate((p.rot * Math.PI) / 180);
-            ctx.fillStyle = p.color;
-            ctx.fillRect(-p.w / 2, -p.h / 2, p.w, p.h);
-            ctx.restore();
-          });
-          frames++;
-          if (frames < 220) {
-            requestAnimationFrame(draw);
-          } else {
-            ctx.clearRect(0, 0, canvas.width, canvas.height);
-          }
-        }
-        draw();
-      }
-
-      /* 4. SLIDING TILE PUZZLE */
-      var tileLabels = ["", "Loyal", "Temple", "Gossip", "Mills", "Reels", "Writer", "08/12", "Nanda"];
-      var board = [1, 2, 3, 4, 5, 6, 7, 8, 0];
-
-      function initPuzzle() {
-        board = [1, 2, 3, 4, 5, 6, 7, 8, 0];
-        for (var i = 0; i < 16; i++) {
-          var emptyIdx = board.indexOf(0);
-          var neighbors = getNeighbors(emptyIdx);
-          var randNeighbor = neighbors[Math.floor(Math.random() * neighbors.length)];
-          var temp = board[emptyIdx];
-          board[emptyIdx] = board[randNeighbor];
-          board[randNeighbor] = temp;
-        }
-        renderPuzzle();
-      }
-
-      function getNeighbors(idx) {
-        var neighbors = [];
-        var row = Math.floor(idx / 3);
-        var col = idx % 3;
-        if (row > 0) neighbors.push(idx - 3);
-        if (row < 2) neighbors.push(idx + 3);
-        if (col > 0) neighbors.push(idx - 1);
-        if (col < 2) neighbors.push(idx + 1);
-        return neighbors;
-      }
-
-      function renderPuzzle() {
-        var grid = document.getElementById('puzzle-grid');
-        grid.innerHTML = "";
-        board.forEach(function(val, idx) {
-          var div = document.createElement('div');
-          div.className = val === 0 ? 'tile empty' : 'tile';
-          if (val !== 0) {
-            div.innerHTML = val + '<span>' + tileLabels[val] + '</span>';
-            div.addEventListener('click', function() { moveTile(idx); });
-          }
-          grid.appendChild(div);
-        });
-        checkPuzzleWin();
-      }
-
-      function moveTile(idx) {
-        var emptyIdx = board.indexOf(0);
-        if (getNeighbors(emptyIdx).indexOf(idx) !== -1) {
-          var temp = board[emptyIdx];
-          board[emptyIdx] = board[idx];
-          board[idx] = temp;
-          renderPuzzle();
-        }
-      }
-
-      document.getElementById('btn-solve').addEventListener('click', function() {
-        board = [1, 2, 3, 4, 5, 6, 7, 8, 0];
-        renderPuzzle();
-      });
-
-      function checkPuzzleWin() {
-        var isWon = true;
-        for (var i = 0; i < 8; i++) {
-          if (board[i] !== i + 1) {
-            isWon = false;
-            break;
-          }
-        }
-        if (isWon) {
-          document.getElementById('puzzle-status').textContent = "🎉 Mischief Managed! Tap below to melt your Birthday Wish!";
-        }
-      }
-
-      /* 5. FROST-WIPING ICE REVEAL */
-      var iceInitialized = false;
-
-      document.getElementById('btn-wish').addEventListener('click', function() {
-        var container = document.getElementById('ice-container');
-        container.style.display = 'block';
-        container.scrollIntoView({ behavior: 'smooth', block: 'center' });
-
-        if (!iceInitialized) {
-          setTimeout(setupIceCanvas, 120);
-          iceInitialized = true;
-        }
-      });
-
-      function setupIceCanvas() {
-        var canvas = document.getElementById('ice-canvas');
-        var ctx = canvas.getContext('2d');
-        var rect = canvas.parentElement.getBoundingClientRect();
-        canvas.width = rect.width;
-        canvas.height = rect.height;
-
-        var grad = ctx.createLinearGradient(0, 0, canvas.width, canvas.height);
-        grad.addColorStop(0, '#a8d8ea');
-        grad.addColorStop(0.5, '#d6f0fa');
-        grad.addColorStop(1, '#89c4e1');
-        ctx.fillStyle = grad;
-        ctx.fillRect(0, 0, canvas.width, canvas.height);
-
-        ctx.fillStyle = '#1c4966';
-        ctx.font = 'bold 20px Georgia, serif';
-        ctx.textAlign = 'center';
-        ctx.fillText('❄️ FROZEN SPELL ❄️', canvas.width / 2, canvas.height / 2 - 12);
-        ctx.font = '16px Georgia, serif';
-        ctx.fillText('Rub here with your finger to melt the ice', canvas.width / 2, canvas.height / 2 + 18);
-
-        var isDrawing = false;
-        var strokes = 0;
-
-        function scratch(x, y) {
-          ctx.globalCompositeOperation = 'destination-out';
-          ctx.beginPath();
-          ctx.arc(x, y, 28, 0, Math.PI * 2);
-          ctx.fill();
-          strokes++;
-          if (strokes > 55) {
-            canvas.style.opacity = '0';
-            setTimeout(function() { canvas.style.display = 'none'; }, 600);
-            launchConfetti();
-          }
-        }
-
-        function getPos(e) {
-          var r = canvas.getBoundingClientRect();
-          var clientX = e.touches ? e.touches[0].clientX : e.clientX;
-          var clientY = e.touches ? e.touches[0].clientY : e.clientY;
-          return { x: clientX - r.left, y: clientY - r.top };
-        }
-
-        canvas.addEventListener('mousedown', function(e) { isDrawing = true; var p = getPos(e); scratch(p.x, p.y); });
-        canvas.addEventListener('mousemove', function(e) { if (!isDrawing) return; var p = getPos(e); scratch(p.x, p.y); });
-        window.addEventListener('mouseup', function() { isDrawing = false; });
-
-        canvas.addEventListener('touchstart', function(e) { isDrawing = true; var p = getPos(e); scratch(p.x, p.y); }, { passive: true });
-        canvas.addEventListener('touchmove', function(e) { if (!isDrawing) return; var p = getPos(e); scratch(p.x, p.y); }, { passive: true });
-        canvas.addEventListener('touchend', function() { isDrawing = false; });
-      }
-    });
-  </script>
-</body>
-</html>
+        <!-- MERGED PORTAL 1: TEMPLE & MUSEUM VISITS -->
+        <div class="timeline-item">
+          <div class="timeline-date">Portal I • Sacred &amp; Historic Adventures</div>
+          <h3 class="timeline-heading">Temple Visits &amp; Museum Expeditions</h3>
+          <div class="memory-portal">
+            <svg viewBox="0 0 360 175" xmlns="http://www.w3.org/2000/svg">
+              <rect width="360" height="175" fill="#231c16"/>
+              <!-- Left Side: Temple Gopuram -->
+              <polygon points="85,22 50,65 120,65" fill="#ecb939"/>
+              <rect x="55" y="65" width="60" height="25" fill="#c8961e"/>
+              <rect x="45" y="90" width="80" height="55" fill="#a87914"/>
+              <rect x="73" y="110" width="24" height="35" fill="#1a1714"/>
+              <circle 
