@@ -4,12 +4,10 @@
   <meta charset="UTF-8" />
   <meta name="viewport" content="width=device-width, initial-scale=1.0, maximum-scale=1.0, user-scalable=no" />
   <title>Happy Birthday Nanda!</title>
-  <link rel="preconnect" href="https://googleapis.com">
-  <link rel="preconnect" href="https://gstatic.com" crossorigin>
-  <link href="https://googleapis.com" rel="stylesheet">
   <style>
     :root {
       --huffle-gold: #ecb939;
+      --huffle-yellow: #f0c75e;
       --huffle-black: #1a1714;
       --huffle-charcoal: #2c2723;
       --parchment: #f5ebd6;
@@ -27,7 +25,7 @@
     body {
       margin: 0;
       padding: 0;
-      font-family: 'Cormorant Garamond', Georgia, serif;
+      font-family: Georgia, "Times New Roman", serif;
       background-color: var(--huffle-black);
       color: var(--parchment);
       min-height: 100vh;
@@ -70,7 +68,7 @@
       z-index: 100;
     }
 
-    .app-wrap {
+    .container {
       position: relative;
       z-index: 2;
       max-width: 480px;
@@ -80,7 +78,7 @@
 
     /* LOCK SCREEN */
     #lock-screen {
-      min-height: 90vh;
+      min-height: 92vh;
       display: flex;
       flex-direction: column;
       justify-content: center;
@@ -91,8 +89,8 @@
     .banner-ribbon {
       background: linear-gradient(135deg, var(--huffle-gold), #c8961e);
       color: var(--huffle-black);
-      padding: 12px 24px;
-      border-radius: 8px;
+      padding: 14px 24px;
+      border-radius: 10px;
       border: 2px solid #fff3c4;
       box-shadow: 0 8px 25px rgba(236, 185, 57, 0.35);
       margin-bottom: 20px;
@@ -100,11 +98,12 @@
     }
 
     .banner-ribbon h1 {
-      font-family: 'Cinzel Decorative', serif;
-      font-size: 1.55rem;
+      font-size: 1.5rem;
       margin: 0;
       letter-spacing: 1px;
       line-height: 1.2;
+      font-weight: 900;
+      text-transform: uppercase;
     }
 
     .house-crest {
@@ -142,10 +141,11 @@
     }
 
     .lock-title {
-      font-family: 'Cinzel Decorative', serif;
-      font-size: 1.25rem;
+      font-size: 1.3rem;
       margin: 0 0 8px;
       color: var(--ink);
+      font-weight: 900;
+      text-transform: uppercase;
     }
 
     .lock-sub {
@@ -168,7 +168,6 @@
       background: #fffdf8;
       border: 2px solid var(--ink);
       border-radius: 8px;
-      font-family: 'Cinzel Decorative', serif;
       font-size: 1.5rem;
       font-weight: 900;
       display: flex;
@@ -197,7 +196,6 @@
       border: 1.5px solid var(--huffle-gold);
       border-radius: 10px;
       padding: 13px 0;
-      font-family: 'Cinzel Decorative', serif;
       font-size: 1.2rem;
       font-weight: 700;
       cursor: pointer;
@@ -239,15 +237,15 @@
     }
 
     .hero-header h1 {
-      font-family: 'Cinzel Decorative', serif;
       font-size: 1.75rem;
       color: var(--huffle-gold);
       margin: 0 0 6px;
       text-shadow: 0 2px 10px rgba(236, 185, 57, 0.4);
+      text-transform: uppercase;
     }
 
     .hero-header p {
-      font-size: 1.1rem;
+      font-size: 1.05rem;
       color: var(--parchment-dark);
       margin: 0;
       font-style: italic;
@@ -304,18 +302,19 @@
       background: var(--huffle-black);
       color: var(--huffle-gold);
       border: 1.5px solid var(--huffle-gold);
-      padding: 4px 14px;
+      padding: 6px 14px;
       border-radius: 20px;
-      font-family: 'Cinzel Decorative', serif;
-      font-size: 0.82rem;
+      font-size: 0.8rem;
+      font-weight: bold;
     }
 
     .section-title {
-      font-family: 'Cinzel Decorative', serif;
       font-size: 1.25rem;
       color: var(--huffle-gold);
       text-align: center;
       margin: 28px 0 14px;
+      text-transform: uppercase;
+      letter-spacing: 0.5px;
     }
 
     .timeline {
@@ -363,9 +362,9 @@
     }
 
     .timeline-heading {
-      font-family: 'Cinzel Decorative', serif;
-      font-size: 1.02rem;
+      font-size: 1.05rem;
       margin: 0 0 8px;
+      font-weight: bold;
     }
 
     .photo-placeholder {
@@ -419,418 +418,312 @@
       border: 2px solid var(--huffle-gold);
     }
 
-    .tile {background: linear-gradient(135deg, var(--huffle-gold), #c7921e);
-color: var(--huffle-black);
-border-radius: 6px;
-display: flex;
-flex-direction: column;
-align-items: center;
-justify-content: center;
-font-family: 'Cinzel Decorative', serif;
-font-weight: 900;
-font-size: 1.15rem;
-cursor: pointer;
-}
-.tile span {
-font-size: 0.65rem;
-font-family: 'Cormorant Garamond', serif;
-text-transform: uppercase;
-}
-.tile.empty {
-background: #241f1b;
-cursor: default;
-}
-.magic-btn {
-background: linear-gradient(135deg, var(--huffle-gold), #d49b1a);
-color: var(--huffle-black);
-border: 2px solid #fff3c4;
-padding: 12px 22px;
-border-radius: 30px;
-font-family: 'Cinzel Decorative', serif;
-font-size: 0.95rem;
-font-weight: 900;
-cursor: pointer;
-box-shadow: 0 6px 20px rgba(236, 185, 57, 0.35);
-margin-top: 8px;
-display: inline-block;
-}
+    .tile {
+      background: linear-gradient(135deg, var(--huffle-gold), #c7921e);
+      color: var(--huffle-black);
+      border-radius: 6px;
+      display: flex;
+      flex-direction: column;
+      align-items: center;
+      justify-content: center;
+      font-weight: 900;
+      font-size: 1.2rem;
+      cursor: pointer;
+    }
+
+    .tile span {
+      font-size: 0.65rem;
+      text-transform: uppercase;
+      font-weight: normal;
+    }
+
+    .tile.empty {
+      background: #241f1b;
+      cursor: default;
+    }
+
+    .magic-btn {
+      background: linear-gradient(135deg, var(--huffle-gold), #d49b1a);
+      color: var(--huffle-black);
+      border: 2px solid #fff3c4;
+      padding: 12px 22px;
+      border-radius: 30px;
+      font-size: 0.95rem;
+      font-weight: 900;
+      cursor: pointer;
+      box-shadow: 0 6px 20px rgba(236, 185, 57, 0.35);
+      margin-top: 8px;
+      display: inline-block;
+      text-transform: uppercase;
+    }
+
     /* ICE REVEAL */
-.wish-section {
-text-align: center;
-margin-top: 10px;
-}
-#ice-container {
-display: none;
-margin-top: 18px;
-position: relative;
-border-radius: 16px;
-overflow: hidden;
-border: 3px solid var(--huffle-gold);
-box-shadow: 0 12px 35px rgba(0,0,0,0.65);
-background: #fdf6e4;
-}
-.handwritten-letter {
-padding: 24px 18px;
-color: #1f2a44;
-font-family: 'Caveat', cursive;
-font-size: 1.42rem;
-line-height: 1.42;
-text-align: left;
-background-image: repeating-linear-gradient(
-transparent,
-transparent 31px,
-#c8d6e5 32px
-);
-border-left: 3px solid #e57373;
-margin-left: 14px;
-}
-.handwritten-letter h3 {
-margin: 0 0 10px;
-font-size: 1.75rem;
-color: #162038;
-text-decoration: underline;
-}
-.letter-sign {
-text-align: right;
-font-size: 1.6rem;
-font-weight: 700;
-margin-top: 14px;
-color: #162038;
-}
-#ice-canvas {
-position: absolute;
-inset: 0;
-width: 100%;
-height: 100%;
-touch-action: none;
-cursor: crosshair;
-z-index: 5;
-transition: opacity 0.6s ease;
-}
-.ice-hint {
-background: #1c3144;
-color: #bce0fd;
-padding: 8px;
-font-size: 0.92rem;
-font-weight: 700;
-}
+    .wish-section {
+      text-align: center;
+      margin-top: 10px;
+    }
 
+    #ice-container {
+      display: none;
+      margin-top: 18px;
+      position: relative;
+      border-radius: 16px;
+      overflow: hidden;
+      border: 3px solid var(--huffle-gold);
+      box-shadow: 0 12px 35px rgba(0,0,0,0.65);
+      background: #fdf6e4;
+    }
 
-✨ Happy Birthday Nanda! ✨
-🦡
-Hufflepuff Vault
-Enter your birthday spell [DD/MM] to unlock your celebration scroll
-/
+    .handwritten-letter {
+      padding: 24px 18px;
+      color: #1f2a44;
+      font-family: "Brush Script MT", "Segoe Script", "Comic Sans MS", cursive;
+      font-size: 1.22rem;
+      line-height: 1.5;
+      text-align: left;
+      background-image: repeating-linear-gradient(
+        transparent,
+        transparent 31px,
+        #c8d6e5 32px
+      );
+      border-left: 3px solid #e57373;
+      margin-left: 14px;
+    }
 
+    .handwritten-letter h3 {
+      margin: 0 0 10px;
+      font-size: 1.5rem;
+      color: #162038;
+      text-decoration: underline;
+    }
 
-1
-2
-3
-4
-5
-6
-7
-8
-9
-CLR
-0
-⌫
-Happy Birthday, Aryananda!
-08 • 12 • 1995 — Loyal Hufflepuff, Bookworm & Storyteller
-💛 HOUSE HUFFLEPUFF • PRIDE & LOYALTY 🖤
-📜 Magical Memory Timeline
+    .letter-sign {
+      text-align: right;
+      font-size: 1.35rem;
+      font-weight: 700;
+      margin-top: 14px;
+      color: #162038;
+    }
 
+    #ice-canvas {
+      position: absolute;
+      inset: 0;
+      width: 100%;
+      height: 100%;
+      touch-action: none;
+      cursor: crosshair;
+      z-index: 5;
+      transition: opacity 0.6s ease;
+    }
 
-Chapter I • The Beginning
-Barging Into Each Other's Lives
-From the day our paths crossed, every chapter became brighter and louder.Chapter II • Books, Spells & Chaos
-Hogwarts Debates & Late-Night Tales
-Books stacked high, Wednesday vibes, and endless conversations.
-Chapter III • 08 December
-Celebrating You Today & Always
-Here is to new stories written, new books read, and a year full of magic.
-🧩 Enchanted Hufflepuff Puzzle
-Tap tiles next to the dark space to arrange 1 to 8!
-✨ Cast "Reparo" (Auto-Solve)
-❄️ Tap for a Birthday Wish ❄️
-🧊 Rub your finger across the ice to melt the frost!
+    .ice-hint {
+      background: #1c3144;
+      color: #bce0fd;
+      padding: 8px;
+      font-size: 0.92rem;
+      font-weight: 700;
+    }
+  </style>
+</head>
+<body>
 
+  <div class="sparkles" id="sparkles"></div>
+  <canvas id="confetti-canvas"></canvas>
 
+  <div class="container">
+    <!-- SCREEN 1: LOCK SCREEN -->
+    <section id="lock-screen">
+      <div class="banner-ribbon">
+        <h1>✨ Happy Birthday Nanda! ✨</h1>
+      </div>
 
-Nanda's Bday
-Thanks for letting me barge into your life.
+      <div class="house-crest">🦡</div>
 
+      <div class="lock-card" id="lock-card">
+        <h2 class="lock-title">Hufflepuff Vault</h2>
+        <p class="lock-sub">Enter your birthday spell <strong>[DD/MM]</strong> to unlock your celebration scroll</p>
 
-You held me in my chaos, worries and anger. Like one true anchor, sometimes held me in times of tides and waves.
+        <div class="passcode-display">
+          <div class="digit-box" id="d0"></div>
+          <div class="digit-box" id="d1"></div>
+          <span class="slash">/</span>
+          <div class="digit-box" id="d2"></div>
+          <div class="digit-box" id="d3"></div>
+        </div>
 
+        <div class="keypad">
+          <button class="key-btn" onclick="pressKey('1')">1</button>
+          <button class="key-btn" onclick="pressKey('2')">2</button>
+          <button class="key-btn" onclick="pressKey('3')">3</button>
+          <button class="key-btn" onclick="pressKey('4')">4</button>
+          <button class="key-btn" onclick="pressKey('5')">5</button>
+          <button class="key-btn" onclick="pressKey('6')">6</button>
+          <button class="key-btn" onclick="pressKey('7')">7</button>
+          <button class="key-btn" onclick="pressKey('8')">8</button>
+          <button class="key-btn" onclick="pressKey('9')">9</button>
+          <button class="key-btn" onclick="clearCode()">CLR</button>
+          <button class="key-btn" onclick="pressKey('0')">0</button>
+          <button class="key-btn" onclick="backspace()">⌫</button>
+        </div>
 
-I love you (as a friend) and I wish you all the happiness in your life. May you always be happy, your pocket never empty, always food in your refrigerator, new books to read in your shelf.
-    I hope and pray you will have a successful upcoming year. You are annoying, sometimes bearably weird. I hope you find more love and luck in your life.
+        <div class="error-msg" id="error-msg"></div>
+      </div>
+    </section>
 
+    <!-- SCREEN 2: CELEBRATION SCREEN -->
+    <section id="main-screen">
+      <div class="hero-header">
+        <h1>Happy Birthday, Aryananda!</h1>
+        <p>08 • 12 • 1995 — Loyal Hufflepuff, Bookworm &amp; Storyteller</p>
+      </div>
 
-I love you always.
-— Joru's Pootu
+      <!-- Hufflepuff Portrait Card -->
+      <div class="portrait-card">
+        <label class="portrait-frame">
+          <input type="file" accept="image/*" onchange="loadPortrait(event)">
+          <img id="portrait-img" alt="Nanda Hufflepuff Portrait">
+          <div class="huffle-avatar-art" id="portrait-placeholder">
+            <span class="wizard-emoji">🧙‍♀️🦡</span>
+            <strong>Witch of House Hufflepuff</strong><br>
+            <small>(Tap frame to add Nanda's photo)</small>
+          </div>
+        </label>
+        <div class="huffle-badge-pill">💛 HOUSE HUFFLEPUFF • PRIDE &amp; LOYALTY 🖤</div>
+      </div>
 
+      <!-- Memory Timeline -->
+      <h2 class="section-title">📜 Magical Memory Timeline</h2>
+      <div class="timeline">
+        <div class="timeline-item">
+          <div class="timeline-date">Chapter I • The Beginning</div>
+          <h3 class="timeline-heading">Barging Into Each Other's Lives</h3>
+          <label class="photo-placeholder">
+            <input type="file" accept="image/*" onchange="previewPhoto(event, this)">
+            <span>📸 Tap to add a memory photo</span>
+          </label>
+          <p>From the day our paths crossed, every chapter became brighter and louder.</p>
+        </div>
 
+        <div class="timeline-item">
+          <div class="timeline-date">Chapter II • Books, Spells &amp; Chaos</div>
+          <h3 class="timeline-heading">Hogwarts Debates &amp; Late-Night Tales</h3>
+          <label class="photo-placeholder">
+            <input type="file" accept="image/*" onchange="previewPhoto(event, this)">
+            <span>📸 Tap to add a memory photo</span>
+          </label>
+          <p>Books stacked high, Wednesday vibes, and endless conversations.</p>
+        </div>
 
+        <div class="timeline-item">
+          <div class="timeline-date">Chapter III • 08 December</div>
+          <h3 class="timeline-heading">Celebrating You Today &amp; Always</h3>
+          <label class="photo-placeholder">
+            <input type="file" accept="image/*" onchange="previewPhoto(event, this)">
+            <span>📸 Tap to add a memory photo</span>
+          </label>
+          <p>Here is to new stories written, new books read, and a year full of magic.</p>
+        </div>
+      </div>
 
-/* 1. SPARKLES */
-const sparklesContainer = document.getElementById('sparkles');
-for (let i = 0; i < 28; i++) {
-const s = document.createElement('div');
-s.className = 'sparkle';
-s.style.left = Math.random() * 100 + 'vw';
-s.style.animationDuration = (4 + Math.random() * 6) + 's';
-s.style.animationDelay = (Math.random() * 5) + 's';
-sparklesContainer.appendChild(s);
-}
-/* 2. LOCK SCREEN (08/12) */
-let entered = "";
-const TARGET_CODE = "0812";
-function updateDisplay() {
-for (let i = 0; i < 4; i++) {
-document.getElementById('d' + i).textContent = entered[i] || "";
-}
-}
-function pressKey(num) {
-if (entered.length >= 4) return;
-entered += num;
-updateDisplay();
-document.getElementById('error-msg').textContent = "";
-  }
-function unlockCelebration() {
-document.getElementById('lock-screen').style.display = 'none';
-document.getElementById('main-screen').style.display = 'block';
-window.scrollTo(0, 0);
-launchConfetti();
-initPuzzle();
-}
-/* 3. CONFETTI */
-function launchConfetti() {
-const canvas = document.getElementById('confetti-canvas');
-const ctx = canvas.getContext('2d');
-canvas.width = window.innerWidth;
-canvas.height = window.innerHeight;
-const colors = ['#ecb939', '#f0c75e', '#1a1714', '#ffffff', '#c8961e'];
-const pieces = [];
-for (let i = 0; i < 120; i++) {
-pieces.push({
-x: Math.random() * canvas.width,
-y: Math.random() * canvas.height - canvas.height,
-w: 8 + Math.random() * 6,
-h: 6 + Math.random() * 6,
-color: colors[Math.floor(Math.random() * colors.length)],
-speedY: 2.5 + Math.random() * 4,
-speedX: (Math.random() - 0.5) * 2.5,
-rot: Math.random() * 360
-});
-  }
-  /* 3. CONFETTI */
-function launchConfetti() {
-const canvas = document.getElementById('confetti-canvas');
-const ctx = canvas.getContext('2d');
-canvas.width = window.innerWidth;
-canvas.height = window.innerHeight;
-const colors = ['#ecb939', '#f0c75e', '#1a1714', '#ffffff', '#c8961e'];
-const pieces = [];
-for (let i = 0; i < 120; i++) {
-pieces.push({
-x: Math.random() * canvas.width,
-y: Math.random() * canvas.height - canvas.height,
-w: 8 + Math.random() * 6,
-h: 6 + Math.random() * 6,
-color: colors[Math.floor(Math.random() * colors.length)],
-speedY: 2.5 + Math.random() * 4,
-speedX: (Math.random() - 0.5) * 2.5,
-rot: Math.random() * 360
-});
-}
-let frames = 0;
-function draw() {
-ctx.clearRect(0, 0, canvas.width, canvas.height);
-for (let i = 0; i < pieces.length; i++) {
-const p = pieces[i];
-p.y += p.speedY;
-p.x += p.speedX;
-p.rot += 4;
-ctx.save();
-ctx.translate(p.x, p.y);
-ctx.rotate((p.rot * Math.PI) / 180);
-ctx.fillStyle = p.color;
-ctx.fillRect(-p.w / 2, -p.h / 2, p.w, p.h);
-ctx.restore();
-  }
+      <!-- Sliding Tile Puzzle -->
+      <div class="puzzle-box">
+        <h2 class="section-title" style="color: var(--ink); margin-top: 0;">🧩 Enchanted Hufflepuff Puzzle</h2>
+        <p id="puzzle-status" style="margin: 0; font-size: 1rem;">Tap tiles next to the dark space to arrange <strong>1 to 8</strong>!</p>
+        <div class="puzzle-grid" id="puzzle-grid"></div>
+        <button class="magic-btn" onclick="solvePuzzleInstant()">✨ Cast "Reparo" (Auto-Solve)</button>
+      </div>
 
-  frames++;
-if (frames < 220) {
-requestAnimationFrame(draw);
-} else {
-ctx.clearRect(0, 0, canvas.width, canvas.height);
-}
-}
-draw();
-}
-/* 4. PHOTO UPLOADS */
-function loadPortrait(event) {
-const file = event.target.files[0];
-if (!file) return;
-const reader = new FileReader();
-reader.onload = function(e) {
-const img = document.getElementById('portrait-img');
-img.src = e.target.result;
-img.style.display = 'block';
-document.getElementById('portrait-placeholder').style.display = 'none';
-};
-reader.readAsDataURL(file);
-}
-function previewPhoto(event, input) {
-const file = event.target.files[0];
-if (!file) return;
-const reader = new FileReader();
-reader.onload = function(e) {
-const label = input.parentElement;
-label.innerHTML = '';
-};
-reader.readAsDataURL(file);
-}
-  function previewPhoto(event, input) {
-const file = event.target.files[0];
-if (!file) return;
-const reader = new FileReader();
-reader.onload = function(e) {
-const label = input.parentElement;
-label.innerHTML = '';
-};
-reader.readAsDataURL(file);
-}
-/* 5. SLIDING TILE PUZZLE */
-const tileLabels = ["", "Loyal", "Kind", "Book", "Quill", "Magic", "Badger", "08/12", "Nanda"];
-let board = new Array(1, 2, 3, 4, 5, 6, 7, 8, 0);
-function initPuzzle() {
-board = new Array(1, 2, 3, 4, 5, 6, 7, 8, 0);
-for (let i = 0; i < 16; i++) {
-const emptyIdx = board.indexOf(0);
-const neighbors = getNeighbors(emptyIdx);
-const randNeighbor = neighbors[Math.floor(Math.random() * neighbors.length)];
-const temp = board[emptyIdx];
-board[emptyIdx] = board[randNeighbor];
-board[randNeighbor] = temp;
-}
-renderPuzzle();
-}
-function getNeighbors(idx) {
-const neighbors = [];
-const row = Math.floor(idx / 3);
-const col = idx % 3;
-if (row > 0) neighbors.push(idx - 3);
-if (row < 2) neighbors.push(idx + 3);
-if (col > 0) neighbors.push(idx - 1);
-if (col < 2) neighbors.push(idx + 1);
-return neighbors;
-  }
-  function renderPuzzle() {
-const grid = document.getElementById('puzzle-grid');
-grid.innerHTML = "";
-for (let idx = 0; idx < board.length; idx++) {
-const val = board[idx];
-const div = document.createElement('div');
-div.className = val === 0 ? 'tile empty' : 'tile';
-if (val !== 0) {
-div.innerHTML = val + '' + tileLabels[val] + '';
-div.onclick = (function(index) {
-return function() { moveTile(index); };
-})(idx);
-}
-grid.appendChild(div);
-}
-checkPuzzleWin();
-}
-function moveTile(idx) {
-const emptyIdx = board.indexOf(0);
-if (getNeighbors(emptyIdx).indexOf(idx) !== -1) {
-const temp = board[emptyIdx];
-board[emptyIdx] = board[idx];
-board[idx] = temp;
-renderPuzzle();
-}
-}
-function solvePuzzleInstant() {
-board = new Array(1, 2, 3, 4, 5, 6, 7, 8, 0);
-renderPuzzle();
-}
-  
-}
-function solvePuzzleInstant() {
-board = new Array(1, 2, 3, 4, 5, 6, 7, 8, 0);
-renderPuzzle();
-}
-function checkPuzzleWin() {
-let isWon = true;
-for (let i = 0; i < 8; i++) {
-if (board[i] !== i + 1) {
-isWon = false;
-break;
-}
-}
-if (isWon) {
-document.getElementById('puzzle-status').textContent = "🎉 Mischief Managed! Tap below to melt your Birthday Wish!";
-}
-}
-/* 6. FROST-WIPING ICE REVEAL */
-let iceInitialized = false;
-function revealIceWish() {
-const container = document.getElementById('ice-container');
-container.style.display = 'block';
-container.scrollIntoView({ behavior: 'smooth', block: 'center' });
-if (!iceInitialized) {
-setTimeout(setupIceCanvas, 120);
-iceInitialized = true;
-}
-  }
-  function setupIceCanvas() {
-const canvas = document.getElementById('ice-canvas');
-const ctx = canvas.getContext('2d');
-const rect = canvas.parentElement.getBoundingClientRect();
-canvas.width = rect.width;
-canvas.height = rect.height;
-const grad = ctx.createLinearGradient(0, 0, canvas.width, canvas.height);
-grad.addColorStop(0, '#a8d8ea');
-grad.addColorStop(0.5, '#d6f0fa');
-grad.addColorStop(1, '#89c4e1');
-ctx.fillStyle = grad;
-ctx.fillRect(0, 0, canvas.width, canvas.height);
-ctx.fillStyle = '#1c4966';
-ctx.font = 'bold 20px "Cinzel Decorative", serif';
-ctx.textAlign = 'center';
-ctx.fillText('❄️ FROZEN SPELL ❄️', canvas.width / 2, canvas.height / 2 - 12);
-ctx.font = '16px "Cormorant Garamond", serif';
-ctx.fillText('Rub here with your finger to melt the ice', canvas.width / 2, canvas.height / 2 + 18);
-let isDrawing = false;
-let strokes = 0;
-function scratch(x, y) {
-ctx.globalCompositeOperation = 'destination-out';
-ctx.beginPath();
-ctx.arc(x, y, 28, 0, Math.PI * 2);
-ctx.fill();
-strokes++;
-if (strokes > 55) {
-canvas.style.opacity = '0';
-setTimeout(function() { canvas.style.display = 'none'; }, 600);
-launchConfetti();
-}
-}
-function getPos(e) {
-const r = canvas.getBoundingClientRect();
-const clientX = e.touches ? e.touches[0].clientX : e.clientX;
-const clientY = e.touches ? e.touches[0].clientY : e.clientY;
-return { x: clientX - r.left, y: clientY - r.top };
-}
-    canvas.addEventListener('mousedown', function(e) { isDrawing = true; const p = getPos(e); scratch(p.x, p.y); });
-canvas.addEventListener('mousemove', function(e) { if (!isDrawing) return; const p = getPos(e); scratch(p.x, p.y); });
-window.addEventListener('mouseup', function() { isDrawing = false; });
-canvas.addEventListener('touchstart', function(e) { isDrawing = true; const p = getPos(e); scratch(p.x, p.y); }, { passive: true });
-canvas.addEventListener('touchmove', function(e) { if (!isDrawing) return; const p = getPos(e); scratch(p.x, p.y); }, { passive: true });
-canvas.addEventListener('touchend', function() { isDrawing = false; });
-                                                 }
-  
-    
+      <!-- Tap for a Birthday Wish + Ice Reveal -->
+      <div class="wish-section">
+        <button class="magic-btn" style="font-size: 1.05rem; padding: 15px 28px;" onclick="revealIceWish()">
+          ❄️ Tap for a Birthday Wish ❄️
+        </button>
+
+        <div id="ice-container">
+          <div class="ice-hint">🧊 Rub your finger across the ice to melt the frost!</div>
+          <div style="position: relative;">
+            <canvas id="ice-canvas"></canvas>
+            <div class="handwritten-letter">
+              <h3>Nanda's Bday</h3>
+              Thanks for letting me barge into your life.<br><br>
+              You held me in my chaos, worries and anger. Like one true anchor, sometimes held me in times of tides and waves.<br><br>
+              I love you (as a friend) and I wish you all the happiness in your life. May you always be happy, your pocket never empty, always food in your refrigerator, new books to read in your shelf.<br><br>
+              I hope and pray you will have a successful upcoming year. You are annoying, sometimes bearably weird. I hope you find more love and luck in your life.<br><br>
+              I love you always.
+              <div class="letter-sign">— Joru's Pootu</div>
+            </div>
+          </div>
+        </div>
+      </div>
+    </section>
+  </div>
+
+  <script>
+    /* 1. SPARKLES */
+    var sparklesContainer = document.getElementById('sparkles');
+    for (var i = 0; i < 28; i++) {
+      var s = document.createElement('div');
+      s.className = 'sparkle';
+      s.style.left = Math.random() * 100 + 'vw';
+      s.style.animationDuration = (4 + Math.random() * 6) + 's';
+      s.style.animationDelay = (Math.random() * 5) + 's';
+      sparklesContainer.appendChild(s);
+    }
+
+    /* 2. LOCK SCREEN (08/12) */
+    var entered = "";
+    var TARGET_CODE = "0812";
+
+    function updateDisplay() {
+      for (var i = 0; i < 4; i++) {
+        document.getElementById('d' + i).textContent = entered[i] || "";
+      }
+    }
+
+    function pressKey(num) {
+      if (entered.length >= 4) return;
+      entered += num;
+      updateDisplay();
+      document.getElementById('error-msg').textContent = "";
+
+      if (entered.length === 4) {
+        if (entered === TARGET_CODE) {
+          setTimeout(unlockCelebration, 250);
+        } else {
+          var card = document.getElementById('lock-card');
+          card.classList.add('shake');
+          document.getElementById('error-msg').textContent = "Wrong spell! Hint: 08/12 ✨";
+          setTimeout(function() {
+            card.classList.remove('shake');
+            entered = "";
+            updateDisplay();
+          }, 550);
+        }
+      }
+    }
+
+    function backspace() {
+      entered = entered.slice(0, -1);
+      updateDisplay();
+    }
+
+    function clearCode() {
+      entered = "";
+      updateDisplay();
+      document.getElementById('error-msg').textContent = "";
+    }
+
+    function unlockCelebration() {
+      document.getElementById('lock-screen').style.display = 'none';
+      document.getElementById('main-screen').style.display = 'block';
+      window.scrollTo(0, 0);
+      launchConfetti();
+      initPuzzle();
+    }
+
+    /* 3. CONFETTI */
+    function launchConfetti() {
+      var canvas = document.getElementById('confetti-canvas');
+      var ctx = canvas.getContext('2d');
+      canvas.width = window.innerWidth;
+      canvas
